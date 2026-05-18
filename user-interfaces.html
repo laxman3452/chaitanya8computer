@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 3: UI Design Principles & Python Basics</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #0f172a;
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --border: #e2e8f0;
+            --text: #334155;
+            --text-light: #64748b;
+            --danger: #ef4444;
+            --success: #22c55e;
+            --warning: #f59e0b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--secondary), #1e293b);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            color: var(--secondary);
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .duration-badge {
+            background: #e2e8f0;
+            color: var(--secondary);
+            font-size: 0.85rem;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        h3 {
+            color: var(--primary);
+            margin: 20px 0 10px 0;
+        }
+
+        ul {
+            margin-left: 25px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* Part 1: Bad UI Simulation */
+        .bad-ui-container {
+            background: #f1f5f9;
+            border: 3px dashed var(--danger);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            position: relative;
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><text x="10" y="50" fill="rgba(0,0,0,0.03)" font-size="12" transform="rotate(-30 50 50)">CONFUSING</text></svg>');
+        }
+
+        .bad-ui-header {
+            background: #3b82f6;
+            padding: 10px;
+            color: white;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .bad-ui-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            align-items: center;
+        }
+
+        .bad-ui-input-group {
+            position: relative;
+        }
+
+        /* Overlapping / obscured bug */
+        .obscured-text {
+            position: absolute;
+            top: 15px;
+            left: 5px;
+            background: rgba(239, 68, 68, 0.8);
+            color: white;
+            font-size: 11px;
+            padding: 2px;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .bad-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .bad-table th, .bad-table td {
+            border: 1px solid #cbd5e1;
+            padding: 6px;
+            text-align: left;
+        }
+
+        /* Data overflow simulation */
+        .overflow-col {
+            max-width: 45px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: clip;
+            color: var(--danger);
+            font-weight: bold;
+        }
+
+        /* Interactive Map Table */
+        .mapping-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .mapping-table th, .mapping-table td {
+            border: 1px solid var(--border);
+            padding: 12px;
+            text-align: left;
+        }
+
+        .mapping-table th {
+            background-color: #f1f5f9;
+            color: var(--secondary);
+        }
+
+        /* Code Blocks */
+        pre {
+            background: var(--secondary);
+            color: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 15px 0;
+            border-left: 4px solid var(--primary);
+        }
+
+        code {
+            font-family: 'Courier New', Courier, monospace;
+            background: #e2e8f0;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre code {
+            background: transparent;
+            padding: 0;
+            color: inherit;
+        }
+
+        /* Accordion / Solution Toggle Button */
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s;
+            margin-top: 10px;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-success { background-color: var(--success); }
+        .btn-success:hover { background-color: #16a34a; }
+
+        .solution-panel {
+            display: none;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 15px;
+        }
+
+        .solution-panel.active {
+            display: block;
+        }
+
+        .flaw-marker {
+            background: #fee2e2;
+            border: 1px dashed var(--danger);
+            padding: 2px 5px;
+            border-radius: 4px;
+            color: var(--danger);
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Dashboard Header -->
+        <header>
+            <h1>Lesson Plan Day 3: User Interface Design & Python Basics</h1>
+            <p>Bridging the gap between front-end human interactions and robust backend input processing.</p>
+            
+            <div class="meta-grid">
+                <div><strong>⏱️ Duration:</strong> 120 Minutes</div>
+                <div><strong>🎯 Target:</strong> UI Flaws, Input Variations, Python I/O & Lists</div>
+                <div><strong>💻 Environment:</strong> Python 3.x Interpreter</div>
+            </div>
+        </header>
+
+        <!-- Lesson Objectives -->
+        <div class="card">
+            <h2>Lesson Objectives</h2>
+            <ul>
+                <li><strong>Objective 1:</strong> Identify common flaws in poor user interfaces and explain how to fix them.</li>
+                <li><strong>Objective 2:</strong> Recognize that the same data item can be entered in various formats and design systems to prevent user error.</li>
+                <li><strong>Objective 3:</strong> Use Python to accept user inputs, display outputs, and work with basic lists.</li>
+            </ul>
+        </div>
+
+        <!-- PART 1 -->
+        <div class="card">
+            <h2>Part 1: Deconstructing Bad UI <span class="duration-badge">40 Minutes</span></h2>
+            <p><strong>Activity: Spot the Flaws (25 Mins):</strong> Examine the interactive mock container below simulating broken UX mechanics. See if your students can call out all 6 structural errors before revealing the answers!</p>
+            
+            <!-- Bad UI Simulation Box -->
+            <div class="bad-ui-container">
+                <div class="bad-ui-header">System Dashbord -- App v0.1 ALPHA</div>
+                
+                <div class="bad-ui-row">
+                    <div class="bad-ui-input-group">
+                        <label style="font-size:12px; display:block;">Plaese enter info:</label>
+                        <input type="text" value="John Doe" disabled style="width:100px;">
+                        <span class="obscured-text">CRITICAL ERROR!</span>
+                    </div>
+
+                    <div>
+                        <label style="font-size:12px; display:block;">inPUt Value:</label>
+                        <input type="text" placeholder="Type here...">
+                    </div>
+
+                    <div>
+                        <!-- Missing Label deliberate -->
+                        <input type="text" placeholder="What goes here?" style="margin-top: 18px;">
+                    </div>
+                </div>
+
+                <p style="font-size: 13px; margin-bottom: 5px; font-weight: bold;">Enter historical totals:</p>
+                <table class="bad-table">
+                    <thead>
+                        <tr>
+                            <th>Month</th>
+                            <th>Code</th>
+                            <th>Value</th> <!-- Missing clear metric label -->
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>January</td>
+                            <td>90210</td>
+                            <td class="overflow-col">##########</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <button class="btn" onclick="toggleSolution('sol-part1')">Reveal UI Flaw Identification & Fixes</button>
+            
+            <div id="sol-part1" class="solution-panel">
+                <h3>Detected UI Flaws & Instructional Resolutions</h3>
+                <ul>
+                    <li><span class="flaw-marker">Typos:</span> The text reads <code>Plaese enter info:</code> instead of "Please". <br><strong>Fix:</strong> Apply spellchecks and code reviews.</li>
+                    <li><span class="flaw-marker">Inconsistent Case:</span> The text uses <code>inPUt Value:</code> blending cases arbitrarily. <br><strong>Fix:</strong> Enforce layout guidelines (Sentence case, Lowercase, or Uppercase consistently).</li>
+                    <li><span class="flaw-marker">Data Overflow:</span> The table shows <code>##########</code> because columns are too narrow.<br><strong>Fix:</strong> Implement dynamic auto-widening containers or explicit layout spacing.</li>
+                    <li><span class="flaw-marker">Obscured Elements:</span> The red error text <code>CRITICAL ERROR!</code> blocks out the input text box.<br><strong>Fix:</strong> Use distinct coordinate spacing margins and structural layouts.</li>
+                    <li><span class="flaw-marker">Missing Labels:</span> The third form input box completely lacks an descriptive header element.<br><strong>Fix:</strong> Every application component collecting interaction tokens requires structural mapping labels.</li>
+                    <li><span class="flaw-marker">Ambiguous Instructions:</span> The row requests "Totals" without referencing currency types ($ vs £), precision values, or dimensional scale units.<br><strong>Fix:</strong> State requirements perfectly (e.g., "Total Revenue in USD ($)").</li>
+                </ul>
+                <p><strong>Group Discussion Focus (15 Mins):</strong> Emphasize how poor visual environments trigger cognitive friction, inducing data entry failures before data even reaches back-end scripts.</p>
+            </div>
+        </div>
+
+        <!-- PART 2 -->
+        <div class="card">
+            <h2>Part 2: Formats, Variations & User Guidance <span class="duration-badge">30 Minutes</span></h2>
+            <h3>Interactive Lecture: The Ambiguity Problem (15 Mins)</h3>
+            <p>Left entirely unguided, users enter matching abstract values in widely divergent formats. If an application prompt simply says <code>"Height"</code>, human inputs will conflict heavily:</p>
+            <ul>
+                <li>User A types: <code>180</code> (assuming centimeters)</li>
+                <li>User B types: <code>1.8</code> (assuming meters)</li>
+                <li>User C types: <code>5'11</code> (assuming feet and inches)</li>
+            </ul>
+            <blockquote><strong>Strategic Fix:</strong> Programmers must constrain acceptable pathways using option selection panels (A, B, C menus) or explicitly declare explicit context prompts (e.g., <code>"Please input your height in centimeters, e.g. 160:"</code>).</blockquote>
+
+            <h3>Exercise: Mapping Data Variations (15 Mins)</h3>
+            <p>Have students analyze how raw unguided parameters diverge. Review the comprehensive layout checklist mapping below:</p>
+
+            <table class="mapping-table">
+                <thead>
+                    <tr>
+                        <th>Data Item</th>
+                        <th>Expected Variations / Formats</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Weight</strong></td>
+                        <td>Kilograms (kg), Pounds (lbs), Stones (st), ounces (oz)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Date of Birth</strong></td>
+                        <td>DD/MM/YYYY, MM/DD/YY, DD-Mon-YYYY, YYYY-MM-DD</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Price / Cost</strong></td>
+                        <td>With currencies ($10.00), naked float types (10), comma grouped (1,000)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Post Code</strong></td>
+                        <td>Alphanumeric (SW1A 1AA), strict space offsets, digits-only (90210)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Boolean Formats</strong></td>
+                        <td>Yes/No, True/False, Y/N, 1/0, Enabled/Disabled</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Telephone Number</strong></td>
+                        <td>International (+1 555...), Local tracking (07...), dashes, or zero spaces</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- PART 3 -->
+        <div class="card">
+            <h2>Part 3: Python Programming – Input, Output, and Lists <span class="duration-badge">40 Minutes</span></h2>
+            <p>Now, we transform these defensive design requirements into explicit execution instructions using Python core syntax structures.</p>
+            
+            <h3>Core Concepts Summary</h3>
+            <ul>
+                <li><code>print()</code>: Sends evaluated parameters directly out onto the terminal platform window display.</li>
+                <li><code>input()</code>: Pauses thread execution engine to catch incoming text items typed directly by standard keyboard operators. Always captures data as a <strong>string (str)</strong>.</li>
+                <li>Lists (<code>[]</code>): Indexed collection matrices capable of holding variable arrays using a single reference binding label.</li>
+            </ul>
+
+            <h3>Live Coding Example (15 Mins)</h3>
+            <pre><code># 1. Clear Output and Guided Input
+print("--- User Registration System ---")
+username = input("Enter a username (Sentence case preferred): ")
+
+# Specifying units directly in the prompt prevents bad data entry
+weight_kg = input("Please enter your weight in Kilograms (e.g., 72.5): ")
+
+# 2. Working with Lists
+# Storing multiple sales figures or data formats
+sales_figures = [1415.85, 1566.48, 1784.12]
+print("Current Sales Database:", sales_figures)
+
+# Adding a new variation or entry to the list
+new_total = float(input("Enter total for May 2016: "))
+sales_figures.append(new_total)
+
+print("Updated Sales Database:", sales_figures)</code></pre>
+
+            <h3>Independent Practice Assignment (25 Mins)</h3>
+            <p>Task students with implementing a script satisfying the following operational criteria:</p>
+            <ol>
+                <li>Outputs an overt welcoming banner statement using <code>print()</code>.</li>
+                <li>Prompts for user name, followed by an explicit formatting instruction layout for a telephone number inside an <code>input()</code> capture stream.</li>
+                <li>Appends both unique parameters into a clean user profile tracking List array object, then reflects the completed dataset back out to the terminal viewport interface.</li>
+            </ol>
+
+            <button class="btn btn-success" onclick="toggleSolution('sol-part3')">Reveal Reference Solution Script</button>
+
+            <div id="sol-part3" class="solution-panel" style="background:#f0f9ff; border-color:#bae6fd;">
+                <h3>Practice Solution Paradigm</h3>
+                <pre><code># Target Reference Architecture - Day 3 Assignment Solution
+
+# Step 1: Interface Initialization Output
+print("=========================================")
+print("WELCOME TO THE SECURE USER PROFILE PORTAL")
+print("=========================================\n")
+
+# Step 2: Guided Data Capturing Streams
+user_name = input("Please type your Full Name (e.g., Jane Doe): ")
+phone_num = input("Enter your phone number containing country code (e.g., +1-555-0199): ")
+
+# Step 3: Array Data Processing & Verification
+user_profile = []
+user_profile.append(user_name)
+user_profile.append(phone_num)
+
+print("\n-----------------------------------------")
+print("PROFILE REGISTRATION MATRIX SUCCESSFUL")
+print("Exported List Values:", user_profile)
+print("=========================================")</code></pre>
+            </div>
+        </div>
+
+        <!-- PART 4 -->
+        <div class="card">
+            <h2>Part 4: Review & Wrap-up <span class="duration-badge">10 Minutes</span></h2>
+            <ul>
+                <li><strong>Key Takeaway 1:</strong> System errors frequently trace back to poor design choices rather than malfunctioning hardware. Ambiguous text input setups inevitably result in fatal type converting exceptions (like running a <code>float()</code> conversion over a string value containing a unit marker like <code>"70kg"</code>).</li>
+                <li><strong>Key Takeaway 2:</strong> Writing defensive, clearly articulated <code>input()</code> prompts is a developer's primary way to maintain clean databases right at the edge of user entry.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Script Controllers -->
+    <script>
+        function toggleSolution(id) {
+            const panel = document.getElementById(id);
+            if (panel.classList.contains('active')) {
+                panel.classList.remove('active');
+            } else {
+                panel.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
