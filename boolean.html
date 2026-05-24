@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 9 – Boolean Logic</title>
+    <style>
+        :root {
+            --primary-color: #0056b3;
+            --secondary-color: #28a745;
+            --background-color: #f8f9fa;
+            --card-background: #ffffff;
+            --text-color: #333333;
+            --border-color: #dee2e6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--background-color);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--card-background);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .logo-placeholder {
+            font-weight: bold;
+            color: #0b3c5d;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 2.2rem;
+            margin-top: 10px;
+        }
+
+        h2 {
+            color: #111;
+            border-left: 5px solid var(--primary-color);
+            padding-left: 10px;
+            margin-top: 30px;
+        }
+
+        h3 {
+            color: #444;
+            margin-top: 20px;
+        }
+
+        .objectives {
+            background-color: #e9ecef;
+            padding: 15px 20px;
+            border-radius: 5px;
+            margin-bottom: 25px;
+        }
+
+        .gate-section {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .svg-container {
+            text-align: center;
+            margin: 20px 0;
+            background: #fafafa;
+            padding: 15px;
+            border-radius: 4px;
+            border: 1px dashed #ccc;
+        }
+
+        .formula {
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            background: #f1f3f5;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f1f3f5;
+            color: #333;
+        }
+
+        .interactive-zone {
+            background: #fdfffe;
+            border: 1px solid #b4e3be;
+            border-radius: 8px;
+            padding: 25px;
+            margin-top: 40px;
+        }
+
+        .expression-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #0056b3;
+            margin-top: 25px;
+            background: #e7f1ff;
+            padding: 8px 12px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .expression-title span.op-and { color: #0056b3; font-weight: 900; }
+        .expression-title span.op-or { color: #28a745; font-weight: 900; }
+        .expression-title span.op-not { color: #dc3545; font-weight: 900; }
+
+        select {
+            padding: 6px 10px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            background-color: white;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .btn-check {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background 0.2s;
+        }
+
+        .btn-check:hover {
+            background-color: #004085;
+        }
+
+        .feedback {
+            font-weight: bold;
+            margin-left: 10px;
+            display: inline-block;
+        }
+
+        .correct { color: var(--secondary-color); }
+        .incorrect { color: #dc3545; }
+
+        .poster-activity {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            border-radius: 4px;
+            margin-top: 30px;
+        }
+
+        .footer-branding {
+            text-align: center;
+            margin-top: 50px;
+            color: #28a745;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <div class="logo-placeholder">NCC education | Awarding Great British Qualifications</div>
+        <h1>Lesson 9 – Boolean Logic</h1>
+    </div>
+
+    <div class="objectives">
+        <strong>Objective(s):</strong> By the end of the lesson you will understand:
+        <ul>
+            <li>How to apply and represent Boolean logic in diagrams</li>
+        </ul>
+    </div>
+
+    <p>Computers use simple comparisons to make decisions. Boolean logic is a type of algebra where all values are either True or False. The value of 'True' or 'False' is used to test the conditions that selection and iteration in programs are based around. Boolean logic has been fundamental in the development of digital electronics.</p>
+
+    <h2>Logic Gates</h2>
+    <p>Logic gates are electronics circuits that can be used to implement the most basic Boolean expressions.<br>
+    There are three basic logic gates, namely the OR gate, the AND gate, and NOT gate.</p>
+
+    <div class="gate-section">
+        <h3>OR Gate</h3>
+        <p>An OR gate performs an OR operation on two or more logic variables. The OR operation on two independent logic variables A and B is read as Y equals A or B and written as: <span class="formula">Y = A + B</span></p>
+        <p>The OR gate is a logic circuit with two or more inputs and one output. The output of OR = 1 when either input or all inputs are 1; and the output of OR = 0 when all the inputs are 0. The figure below shows the circuit symbol of a two-inputs OR gate:</p>
+        
+        <div class="svg-container">
+            <svg width="250" height="100" viewBox="0 0 250 100">
+                <text x="10" y="35" font-family="sans-serif" font-size="14">A ──</text>
+                <text x="10" y="75" font-family="sans-serif" font-size="14">B ──</text>
+                <path d="M 50 20 Q 75 20 80 20 Q 110 20 140 50 Q 110 80 80 80 Q 75 80 50 80 Q 65 50 50 20" fill="none" stroke="black" stroke-width="2"/>
+                <line x1="140" y1="50" x2="190" y2="50" stroke="black" stroke-width="2" />
+                <text x="195" y="55" font-family="sans-serif" font-size="14">Y = A + B</text>
+            </svg>
+            <div><em>Two-inputs OR Gate</em></div>
+        </div>
+    </div>
+
+    <div class="gate-section">
+        <h3>AND Gate</h3>
+        <p>An AND gate is logic circuit having two or more inputs and one output. The AND operation on two independent logic variables A and B is read as Y equals A AND B and is written as: <span class="formula">Y = A . B</span></p>
+        <p>A and B are the input logic variables and Y is the output. The output of an AND gate is 1 only when all of its inputs are 1; and the output of AND gate is 0 when either input or all inputs are 0. The figure below shows the circuit symbol of a two-inputs AND gate:</p>
+
+        <div class="svg-container">
+            <svg width="250" height="100" viewBox="0 0 250 100">
+                <text x="10" y="35" font-family="sans-serif" font-size="14">A ──</text>
+                <text x="10" y="75" font-family="sans-serif" font-size="14">B ──</text>
+                <path d="M 50 20 L 90 20 A 30 30 0 0 1 90 80 L 50 80 Z" fill="none" stroke="black" stroke-width="2"/>
+                <line x1="120" y1="50" x2="190" y2="50" stroke="black" stroke-width="2" />
+                <text x="195" y="55" font-family="sans-serif" font-size="14">Y = A . B</text>
+            </svg>
+            <div><em>Two-inputs AND Gate</em></div>
+        </div>
+    </div>
+
+    <div class="gate-section">
+        <h3>NOT Gate</h3>
+        <p>A NOT gate is a one-input and one-output logic circuit whose output is always the complement of the input. Output of the NOT gate is 1 when input is 0 and the output is 0 when input is 1.</p>
+        <p>NOT gate is also known as a 'complementing circuit' or an 'inverting circuit'.</p>
+        <p>The NOT operation on a logic variable <em>X</em> is denoted as <em>X̅</em> or <em>X '</em>. If X is the input to a NOT circuit, then the output Y = <em>X̅</em> or <em>X '</em> and reads as Y equals NOT X.</p>
+        <p>Thus, if X = 0, Y = 1 and if X = 1, Y = 0.</p>
+        <p>The figure below shows the circuit symbol of a NOT gate:</p>
+
+        <div class="svg-container">
+            <svg width="250" height="100" viewBox="0 0 250 100">
+                <text x="10" y="55" font-family="sans-serif" font-size="14">X ────</text>
+                <polygon points="60,30 60,70 100,50" fill="none" stroke="black" stroke-width="2"/>
+                <circle cx="106" cy="50" r="5" fill="none" stroke="black" stroke-width="2"/>
+                <line x1="111" y1="50" x2="180" y2="50" stroke="black" stroke-width="2" />
+                <text x="185" y="55" font-family="sans-serif" font-size="14">Y = X̅</text>
+            </svg>
+            <div><em>NOT Gate</em></div>
+        </div>
+    </div>
+
+    <div class="interactive-zone">
+        <h2>Activity 1</h2>
+        <p><em>Select the correct evaluation (True or False) for each condition configuration, then verify your answer.</em></p>
+
+        <div class="expression-title">If A &gt; 0 <span class="op-and">AND</span> A &lt; 10</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Condition Condition</th>
+                    <th>Does the expression evaluate to true or false?</th>
+                    <th>Your Answer</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>The value of A is 7</td>
+                    <td>Does the expression evaluate to true or false?</td>
+                    <td>
+                        <select class="quiz-select" data-answer="True">
+                            <option value="">-- Choose --</option>
+                            <option value="True">True</option>
+                            <option value="False">False</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>The value of A is 142</td>
+                    <td>Does the expression evaluate to true or false?</td>
+                    <td>
+                        <select class="quiz-select" data-answer="False">
+                            <option value="">-- Choose --</option>
+                            <option value="True">True</option>
+                            <option value="False">False</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>The value of A is 10</td>
+                    <td>Does the expression evaluate to true or false?</td>
+                    <td>
+                        <select class="quiz-select" data-answer="False">
+                            <option value="">-- Choose --</option>
+                            <option value="True">True</option>
+                            <option value="False">False</option>
+                        </select>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="expression-title">If A = green <span class="op-or">OR</span> B = blue</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Condition Condition</th>
+                    <th>Does the expression evaluate to true or false?</th>
+                    <th>Your Answer</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>The value of A is blue</td>
+                    <td>Does the expression evaluate to true or false?</td>
+                    <td>
+                        <select class="quiz-select" data-answer="False">
+                            <option value="">-- Choose --</option>
+                            <option value="True">True</option>
+                            <option value="False">False</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>The value of B is blue</td>
+                    <td>Does the expression evaluate to true or false?</td>
+                    <td>
+                        <select class="quiz-select" data-answer="True">
+                            <option value="">-- Choose --</option>
+                            <option value="True">True</option>
+                            <option value="False">False</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>The value of B is red</td>
+                    <td>Does the expression evaluate to true or false?</td>
+                    <td>
+                        <select class="quiz-select" data-answer="False">
+                            <option value="">-- Choose --</option>
+                            <option value="True">True</option>
+                            <option value="False">False</option>
+                        </select>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="expression-title">If A <span class="op-not">NOT</span> cat</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Condition Condition</th>
+                    <th>Does the expression evaluate to true or false?</th>
+                    <th>Your Answer</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>The value of A is cat</td>
+                    <td>Does the expression evaluate to true or false?</td>
+                    <td>
+                        <select class="quiz-select" data-answer="False">
+                            <option value="">-- Choose --</option>
+                            <option value="True">True</option>
+                            <option value="False">False</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>The value of A is rabbit</td>
+                    <td>Does the expression evaluate to true or false?</td>
+                    <td>
+                        <select class="quiz-select" data-answer="True">
+                            <option value="">-- Choose --</option>
+                            <option value="True">True</option>
+                            <option value="False">False</option>
+                        </select>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <button class="btn-check" onclick="checkAnswers()">Check Answers / Reveal Answers</button>
+        <span id="score-feedback" class="feedback"></span>
+    </div>
+
+    <div class="poster-activity">
+        <h2>Activity 2</h2>
+        <p><strong>Concept Task:</strong> Using logic gate diagrams to represent Boolean logic visually.</p>
+        <p>Students work in pairs to create an A4 poster that explains AND, OR and NOT operations. You may choose to share and display the best examples layout formats with the class.</p>
+    </div>
+
+    <div class="footer-branding">
+        <span>🌐 Trailblazers</span>
+    </div>
+</div>
+
+<script>
+    function checkAnswers() {
+        const dropDowns = document.querySelectorAll('.quiz-select');
+        let totalQuestions = dropDowns.length;
+        let correctCount = 0;
+
+        dropDowns.forEach(select => {
+            const expectedAnswer = select.getAttribute('data-answer');
+            
+            // Remove previous styling classes if any
+            select.classList.remove('correct', 'incorrect');
+            
+            // Automatically switch value option elements to show visual correction context highlights
+            if (select.value === expectedAnswer) {
+                correctCount++;
+                select.style.borderColor = "#28a745";
+                select.style.backgroundColor = "#e8f5e9";
+            } else {
+                // Instantly force reveal correct answer options for student assessment study guide tracking
+                select.value = expectedAnswer; 
+                select.style.borderColor = "#dc3545";
+                select.style.backgroundColor = "#ffebee";
+            }
+        });
+
+        const feedbackElement = document.getElementById('score-feedback');
+        feedbackElement.innerHTML = `Answers Revealed! Verified Score Metric: ${correctCount} / ${totalQuestions} answered correctly.`;
+        feedbackElement.className = "feedback correct";
+    }
+</script>
+
+</body>
+</html>
