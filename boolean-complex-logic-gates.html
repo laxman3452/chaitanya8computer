@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logic Gates & Truth Tables Interactive Lesson</title>
+    <style>
+        :root {
+            --primary-color: #0056b3;
+            --secondary-color: #28a745;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+            --border-color: #dee2e6;
+            --header-bg: #e9ecef;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .logo-placeholder {
+            font-weight: bold;
+            color: #0b3c5d;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin: 10px 0 0 0;
+        }
+
+        h2 {
+            color: #0b3c5d;
+            border-left: 5px solid var(--primary-color);
+            padding-left: 10px;
+            margin-top: 30px;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+        }
+
+        /* Logic Gate SVGs styling */
+        .gate-diagram {
+            display: block;
+            margin: 20px auto;
+            max-width: 100%;
+            height: auto;
+            background: #fff;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+        }
+
+        /* Tables styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 10px;
+        }
+
+        th {
+            background-color: var(--header-bg);
+            font-weight: bold;
+        }
+
+        .row-index {
+            background-color: #eae6f0;
+            font-weight: bold;
+            width: 50px;
+        }
+
+        .input-header {
+            background-color: #f2dede;
+        }
+
+        .complex-header {
+            background-color: #dff0d8;
+        }
+
+        /* Interactive Elements */
+        .interactive-section {
+            background-color: #f1f3f5;
+            padding: 20px;
+            border-radius: 6px;
+            margin: 25px 0;
+            border-left: 5px solid var(--secondary-color);
+        }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background-color: #004085;
+        }
+
+        .btn-secondary {
+            background-color: #6c757d;
+        }
+
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+
+        .answer-zone {
+            display: none;
+            margin-top: 20px;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .answer-zone.visible {
+            display: block;
+        }
+
+        .blur-cell {
+            background-color: #e9ecef;
+            color: transparent;
+            text-shadow: 0 0 8px rgba(0,0,0,0.5);
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+
+        .reveal-all .blur-cell {
+            background-color: transparent;
+            color: inherit;
+            text-shadow: none;
+            user-select: auto;
+        }
+
+        .instruction-note {
+            background-color: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+            font-style: italic;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 15px; }
+            table { font-size: 0.9rem; }
+            th, td { padding: 6px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <div class="logo-placeholder">NCC education | Awarding Great British Qualifications</div>
+        <h1>Logic Gates and Truth Tables</h1>
+    </div>
+
+    <h2>1. The 3-Input Truth Table Framework</h2>
+    <p>Below is a standard layout for an 8-row truth table containing three input variables (A, B, and C) and an output (Q). This framework maps out every possible binary combination.</p>
+    
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;">
+        <div style="flex: 1; min-width: 280px; margin-right: 20px;">
+            <table>
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th class="input-header">A</th>
+                        <th class="input-header">B</th>
+                        <th class="input-header">C</th>
+                        <th class="input-header">Q</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td class="row-index">1</td><td>0</td><td>0</td><td>0</td><td></td></tr>
+                    <tr><td class="row-index">2</td><td>0</td><td>0</td><td>1</td><td></td></tr>
+                    <tr><td class="row-index">3</td><td>0</td><td>1</td><td>0</td><td></td></tr>
+                    <tr><td class="row-index">4</td><td>0</td><td>1</td><td>1</td><td></td></tr>
+                    <tr><td class="row-index">5</td><td>1</td><td>0</td><td>0</td><td></td></tr>
+                    <tr><td class="row-index">6</td><td>1</td><td>0</td><td>1</td><td></td></tr>
+                    <tr><td class="row-index">7</td><td>1</td><td>1</td><td>0</td><td></td></tr>
+                    <tr><td class="row-index">8</td><td>1</td><td>1</td><td>1</td><td></td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div style="flex: 1; min-width: 200px; text-align: center;">
+            <svg class="gate-diagram" width="160" height="120" viewBox="0 0 160 120">
+                <line x1="20" y1="30" x2="60" y2="30" stroke="black" stroke-width="2"/>
+                <line x1="20" y1="60" x2="60" y2="60" stroke="black" stroke-width="2"/>
+                <line x1="20" y1="90" x2="60" y2="90" stroke="black" stroke-width="2"/>
+                <text x="10" y="35" font-family="sans-serif" font-size="14">A</text>
+                <text x="10" y="65" font-family="sans-serif" font-size="14">B</text>
+                <text x="10" y="95" font-family="sans-serif" font-size="14">C</text>
+                <path d="M 60 20 L 80 20 A 40 40 0 0 1 80 100 L 60 100 Z" fill="none" stroke="black" stroke-width="2"/>
+                <line x1="117" y1="60" x2="140" y2="60" stroke="black" stroke-width="2"/>
+                <text x="145" y="65" font-family="sans-serif" font-size="14">Q</text>
+            </svg>
+        </div>
+    </div>
+
+    <hr>
+
+    <h2>2. The NOT Gate Example</h2>
+    <p>NOT statements only have one variable. The output <strong>Q</strong> is always the exact inverse of the input. </p>
+    
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <div style="flex: 1; min-width: 250px; margin-right: 20px;">
+            <table>
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th class="input-header">A</th>
+                        <th class="input-header">Q</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td class="row-index">1</td><td>0</td><td>1</td></tr>
+                    <tr><td class="row-index">2</td><td>1</td><td>0</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div style="flex: 1; min-width: 200px; text-align: center;">
+            <svg class="gate-diagram" width="180" height="100" viewBox="0 0 180 100">
+                <line x1="20" y1="50" x2="60" y2="50" stroke="black" stroke-width="2"/>
+                <text x="10" y="55" font-family="sans-serif" font-size="14" font-weight="bold">A</text>
+                <polygon points="60,25 60,75 100,50" fill="none" stroke="black" stroke-width="2"/>
+                <circle cx="106" cy="50" r="6" fill="white" stroke="black" stroke-width="2"/>
+                <line x1="112" y1="50" x2="150" y2="50" stroke="black" stroke-width="2"/>
+                <text x="155" y="55" font-family="sans-serif" font-size="14" font-weight="bold">Q</text>
+            </svg>
+        </div>
+    </div>
+    
+    <div style="background-color: #f8f9fa; padding: 10px 20px; border-radius: 4px; border: 1px dashed #ccc;">
+        <p style="margin: 5px 0;"><strong>Row 1:</strong> A is false &rarr; Q must be true</p>
+        <p style="margin: 5px 0;"><strong>Row 2:</strong> A is true &rarr; Q must be false</p>
+    </div>
+
+    <hr>
+
+    <h2>3. Student Activity: Basic Gate Implementations</h2>
+    <p>Test your understanding by computing the output <strong>Q</strong> for 3-input AND and OR gates below.</p>
+
+    <div class="interactive-section" id="activity-and">
+        <h3>Activity: Express 3-Input AND Gate</h3>
+        <p>Recall: An AND gate requires <em>all</em> inputs to be true (1) for the output to be true (1).</p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th></th>
+                    <th class="input-header">A</th>
+                    <th class="input-header">B</th>
+                    <th class="input-header">C</th>
+                    <th class="input-header">Q (AND Solution)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td class="row-index">1</td><td>0</td><td>0</td><td>0</td><td class="blur-cell">0</td></tr>
+                <tr><td class="row-index">2</td><td>0</td><td>0</td><td>1</td><td class="blur-cell">0</td></tr>
+                <tr><td class="row-index">3</td><td>0</td><td>1</td><td>0</td><td class="blur-cell">0</td></tr>
+                <tr><td class="row-index">4</td><td>0</td><td>1</td><td>1</td><td class="blur-cell">0</td></tr>
+                <tr><td class="row-index">5</td><td>1</td><td>0</td><td>0</td><td class="blur-cell">0</td></tr>
+                <tr><td class="row-index">6</td><td>1</td><td>0</td><td>1</td><td class="blur-cell">0</td></tr>
+                <tr><td class="row-index">7</td><td>1</td><td>1</td><td>0</td><td class="blur-cell">0</td></tr>
+                <tr><td class="row-index">8</td><td>1</td><td>1</td><td>1</td><td class="blur-cell">1</td></tr>
+            </tbody>
+        </table>
+        <button class="btn" onclick="toggleReveal('activity-and')">Reveal / Hide Solution</button>
+    </div>
+
+    <div class="interactive-section" id="activity-or">
+        <h3>Activity: Express 3-Input OR Gate</h3>
+        <p>Recall: An OR gate requires <em>at least one</em> input to be true (1) for the output to be true (1).</p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th></th>
+                    <th class="input-header">A</th>
+                    <th class="input-header">B</th>
+                    <th class="input-header">C</th>
+                    <th class="input-header">Q (OR Solution)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td class="row-index">1</td><td>0</td><td>0</td><td>0</td><td class="blur-cell">0</td></tr>
+                <tr><td class="row-index">2</td><td>0</td><td>0</td><td>1</td><td class="blur-cell">1</td></tr>
+                <tr><td class="row-index">3</td><td>0</td><td>1</td><td>0</td><td class="blur-cell">1</td></tr>
+                <tr><td class="row-index">4</td><td>0</td><td>1</td><td>1</td><td class="blur-cell">1</td></tr>
+                <tr><td class="row-index">5</td><td>1</td><td>0</td><td>0</td><td class="blur-cell">1</td></tr>
+                <tr><td class="row-index">6</td><td>1</td><td>0</td><td>1</td><td class="blur-cell">1</td></tr>
+                <tr><td class="row-index">7</td><td>1</td><td>1</td><td>0</td><td class="blur-cell">1</td></tr>
+                <tr><td class="row-index">8</td><td>1</td><td>1</td><td>1</td><td class="blur-cell">1</td></tr>
+            </tbody>
+        </table>
+        <button class="btn" onclick="toggleReveal('activity-or')">Reveal / Hide Solution</button>
+    </div>
+
+    <hr>
+
+    <h2>4. Complex Logic Gate Combinations</h2>
+    <p>A complex logic gate is one that is made up of a series of ANDs, ORs, and NOTs in multiple combinations. Consider the system structure mapped below:</p>
+
+    <div style="text-align: center; margin: 30px 0;">
+        <svg class="gate-diagram" width="340" height="240" viewBox="0 0 340 240" style="max-width: 100%;">
+            <line x1="30" y1="40" x2="70" y2="40" stroke="black" stroke-width="2"/>
+            <line x1="30" y1="80" x2="70" y2="80" stroke="black" stroke-width="2"/>
+            <text x="15" y="45" font-family="sans-serif" font-size="14" font-weight="bold">A</text>
+            <text x="15" y="85" font-family="sans-serif" font-size="14" font-weight="bold">B</text>
+            
+            <path d="M 60 25 C 70 25, 75 35, 75 60 C 75 85, 70 95, 60 95 C 75 95, 105 85, 115 60 C 105 35, 75 25, 60 25 Z" fill="none" stroke="black" stroke-width="2"/>
+            <line x1="115" y1="60" x2="170" y2="60" stroke="black" stroke-width="2"/>
+            <text x="125" y="52" font-family="sans-serif" font-size="14" font-weight="bold">D</text>
+
+            <line x1="30" y1="180" x2="70" y2="180" stroke="black" stroke-width="2"/>
+            <text x="15" y="185" font-family="sans-serif" font-size="14" font-weight="bold">C</text>
+            <polygon points="70,155 70,205 110,180" fill="none" stroke="black" stroke-width="2"/>
+            <circle cx="116" cy="180" r="6" fill="white" stroke="black" stroke-width="2"/>
+            <line x1="122" y1="180" x2="170" y2="180" stroke="black" stroke-width="2"/>
+            <text x="135" y="172" font-family="sans-serif" font-size="14" font-weight="bold">E</text>
+
+            <line x1="170" y1="60" x2="170" y2="100" stroke="black" stroke-width="2"/>
+            <line x1="170" y1="100" x2="190" y2="100" stroke="black" stroke-width="2"/>
+            
+            <line x1="170" y1="180" x2="170" y2="140" stroke="black" stroke-width="2"/>
+            <line x1="170" y1="140" x2="190" y2="140" stroke="black" stroke-width="2"/>
+            
+            <path d="M 190 90 L 215 90 A 25 25 0 0 1 215 150 L 190 150 Z" fill="none" stroke="black" stroke-width="2"/>
+            <line x1="240" y1="120" x2="280" y2="120" stroke="black" stroke-width="2"/>
+            <text x="290" y="125" font-family="sans-serif" font-size="14" font-weight="bold">Q</text>
+        </svg>
+    </div>
+
+    <div class="instruction-note">
+        <strong>Teacher Guidance Note:</strong> Ensure you allow sufficient time for students to complete the truth table for the more complex diagram made up of an AND, an OR and a NOT. You may wish to arrange the group into mixed ability pairs so the students can assist each other. Discuss the solution with the class and address any misconceptions.
+    </div>
+
+    <div class="interactive-section" id="complex-activity">
+        <h3>Interactive Complex Truth Table Challenge</h3>
+        <p>Break down the compound statement by evaluating Boolean sub-expressions column-by-column:</p>
+        <ul>
+            <li><strong>D</strong> = A OR B</li>
+            <li><strong>E</strong> = NOT C</li>
+            <li><strong>Q</strong> = D AND E</li>
+        </ul>
+
+        <table>
+            <thead>
+                <tr>
+                    <th></th>
+                    <th class="input-header">A</th>
+                    <th class="input-header">B</th>
+                    <th class="input-header">C</th>
+                    <th class="complex-header">D = A OR B</th>
+                    <th class="complex-header">E = NOT C</th>
+                    <th class="complex-header">Q = D AND E</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td class="row-index">1</td><td>0</td><td>0</td><td>0</td><td class="blur-cell">0</td><td class="blur-cell">1</td><td class="blur-cell">0</td></tr>
+                <tr><td class="row-index">2</td><td>0</td><td>0</td><td>1</td><td class="blur-cell">0</td><td class="blur-cell">0</td><td class="blur-cell">0</td></tr>
+                <tr><td class="row-index">3</td><td>0</td><td>1</td><td>0</td><td class="blur-cell">1</td><td class="blur-cell">1</td><td class="blur-cell">1</td></tr>
+                <tr><td class="row-index">4</td><td>0</td><td>1</td><td>1</td><td class="blur-cell">1</td><td class="blur-cell">0</td><td class="blur-cell">0</td></tr>
+                <tr><td class="row-index">5</td><td>1</td><td>0</td><td>0</td><td class="blur-cell">1</td><td class="blur-cell">1</td><td class="blur-cell">1</td></tr>
+                <tr><td class="row-index">6</td><td>1</td><td>0</td><td>1</td><td class="blur-cell">1</td><td class="blur-cell">0</td><td class="blur-cell">0</td></tr>
+                <tr><td class="row-index">7</td><td>1</td><td>1</td><td>0</td><td class="blur-cell">1</td><td class="blur-cell">1</td><td class="blur-cell">1</td></tr>
+                <tr><td class="row-index">8</td><td>1</td><td>1</td><td>1</td><td class="blur-cell">1</td><td class="blur-cell">0</td><td class="blur-cell">0</td></tr>
+            </tbody>
+        </table>
+        <button class="btn" onclick="toggleReveal('complex-activity')">Reveal / Hide Full Solution Matrix</button>
+    </div>
+</div>
+
+<script>
+    function toggleReveal(sectionId) {
+        const section = document.getElementById(sectionId);
+        if (section) {
+            section.classList.toggle('reveal-all');
+        }
+    }
+</script>
+
+</body>
+</html>
