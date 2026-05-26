@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 12 – Base Number Systems</title>
+    <style>
+        :root {
+            --primary-blue: #2a61b3;
+            --light-blue: #eef4fc;
+            --table-header: #9bc2e6;
+            --table-bg: #e2efda;
+            --text-dark: #333333;
+            --reveal-bg: #fff2cc;
+            --reveal-text: #b25900;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .header-logo {
+            text-align: right;
+            font-weight: bold;
+            color: #002060;
+            font-size: 1.2rem;
+            border-bottom: 2px dashed #ccc;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .header-logo span {
+            display: block;
+            font-size: 0.8rem;
+            color: #555;
+            font-weight: normal;
+        }
+
+        h1 {
+            text-align: center;
+            text-decoration: underline;
+            color: #000;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #000;
+            border-bottom: 2px solid var(--primary-blue);
+            padding-bottom: 5px;
+            margin-top: 35px;
+        }
+
+        h3 {
+            color: var(--primary-blue);
+            margin-top: 25px;
+        }
+
+        .objectives {
+            background-color: #f2f2f2;
+            padding: 15px 20px;
+            border-left: 5px solid #7f7f7f;
+            border-radius: 4px;
+            margin-bottom: 30px;
+        }
+
+        .objectives ul {
+            margin: 5px 0 0 0;
+            padding-left: 20px;
+        }
+
+        /* Standard Reference Tables */
+        table.base-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        table.base-table th {
+            background-color: var(--table-header);
+            border: 1px solid #7f7f7f;
+            padding: 10px;
+            text-align: left;
+        }
+
+        table.base-table td {
+            background-color: var(--table-bg);
+            border: 1px solid #7f7f7f;
+            padding: 10px;
+        }
+
+        /* Math Display Boxes matching the Blue Graphic Cards */
+        .math-card {
+            background-color: var(--light-blue);
+            border: 4px solid var(--primary-blue);
+            border-radius: 25px;
+            padding: 25px;
+            margin: 20px auto;
+            max-width: 600px;
+            text-align: center;
+            font-family: 'Courier New', Courier, monospace;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+        }
+
+        .math-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
+            gap: 10px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .math-row {
+            font-size: 1.1rem;
+            margin: 8px 0;
+        }
+
+        .final-answer {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-blue);
+            margin-top: 15px;
+        }
+
+        .final-answer sub {
+            font-size: 0.9rem;
+        }
+
+        .highlight-blue {
+            color: #002060;
+            font-weight: bold;
+        }
+
+        /* Interactive Activity Table styling */
+        table.activity-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        table.activity-table th {
+            background-color: #bfbfbf;
+            border: 1px solid #000;
+            padding: 12px;
+            text-align: left;
+            width: 25%;
+        }
+
+        table.activity-table td {
+            border: 1px solid #000;
+            padding: 12px;
+            font-weight: bold;
+            height: 35px;
+            vertical-align: middle;
+        }
+
+        /* Interactive Reveal Logic */
+        .reveal-cell {
+            position: relative;
+            background-color: transparent;
+            transition: background-color 0.3s;
+        }
+
+        .reveal-cell.revealed {
+            background-color: var(--reveal-bg) !important;
+            color: #000;
+        }
+
+        .reveal-btn {
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: normal;
+            font-family: sans-serif;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .reveal-btn:hover {
+            background-color: #1e4587;
+        }
+
+        .answer-text {
+            display: none;
+        }
+
+        .reveal-cell.revealed .answer-text {
+            display: inline;
+        }
+
+        .reveal-cell.revealed .reveal-btn {
+            display: none;
+        }
+
+        .global-controls {
+            margin: 20px 0;
+            text-align: right;
+        }
+
+        .control-btn {
+            background-color: #2e75b6;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+
+        .control-btn:hover {
+            background-color: #1f4e79;
+        }
+
+        .footer {
+            margin-top: 5px;
+            border-top: 2px dashed #ccc;
+            padding-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #7f7f7f;
+            font-size: 0.9rem;
+        }
+
+        .trailblazers-logo {
+            color: #2e75b6;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .link-section {
+            background: #f9f9f9;
+            padding: 15px;
+            border-left: 4px solid var(--primary-blue);
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+
+        .link-section a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            word-break: break-all;
+        }
+
+        .link-section a:hover {
+            text-decoration: underline;
+        }
+
+        .note-box {
+            background-color: #e2efda;
+            border-left: 5px solid #375623;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-logo">
+        NCC education
+        <span>Awarding Great British Qualifications</span>
+    </div>
+
+    <h1>Lesson 12 – Base Number Systems</h1>
+
+    <div class="objectives">
+        <strong>Objective(s):</strong> By the end of the lesson you will understand:
+        <ul>
+            <li>Binary, denary, octal and hexadecimal number bases</li>
+            <li>How different number bases are used</li>
+        </ul>
+    </div>
+
+    <p>The following table shows the base and digits used in the number systems:</p>
+
+    <table class="base-table">
+        <thead>
+            <tr>
+                <th>Number System</th>
+                <th>Base</th>
+                <th>Digits Used</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Decimal Number System</strong></td>
+                <td>10</td>
+                <td>0, 1, 2, 3, 4, 5, 6, 7, 8, 9<br><small>(Total 10 digits)</small></td>
+            </tr>
+            <tr>
+                <td><strong>Binary Number System</strong></td>
+                <td>2</td>
+                <td>0, 1<br><small>(Total 2 digits)</small></td>
+            </tr>
+            <tr>
+                <td><strong>Octal Number System</strong></td>
+                <td>8</td>
+                <td>0, 1, 2, 3, 4, 5, 6, 7<br><small>(Total 8 digits)</small></td>
+            </tr>
+            <tr>
+                <td><strong>Hexadecimal Number System</strong></td>
+                <td>16</td>
+                <td>0, 1, 2, 3, 4, 5, 6, 7, 8, 9, A, B, C, D, E, F<br><small>(Total 16 digits)</small></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Decimal Number System</h2>
+    <p>A decimal number such as 5328 represents a quantity equal to 5 thousands plus 3 hundreds, plus 2 tens, plus 8 units. The thousands, hundreds, tens and units are powers of 10 implied by the position of the coefficients. To be more exact, 5328 should be written as:</p>
+    
+    <p style="text-align: center;" class="highlight-blue">5 x 10³ + 3 x 10² + 2 x 10¹ + 8 x 10⁰</p>
+    
+    <p>The decimal number system has the base value or radix 10 because it uses ten digits, and the coefficients are multiplied by power of 10. The example below shows the equations of how the coefficients are multiplied by power of 10.</p>
+
+    <div class="math-card">
+        <div class="math-grid">
+            <div>5</div><div>3</div><div>2</div><div>8</div>
+        </div>
+        <div class="math-grid" style="color: #555; font-size: 0.95rem;">
+            <div>10³</div><div>10²</div><div>10¹</div><div>10⁰</div>
+        </div>
+        <div class="math-grid" style="color: #777; font-size: 0.9rem;">
+            <div>1000</div><div>100</div><div>10</div><div>15</div>
+        </div>
+        <div class="math-row">5 x 1000 &nbsp;&nbsp; 3 x 100 &nbsp;&nbsp; 2 x 10 &nbsp;&nbsp; 8 x 1</div>
+        <div class="math-row">5000 + 300 + 20 + 8</div>
+        <div class="final-answer">5328<sub>10</sub></div>
+    </div>
+
+
+    <h2>Binary Number System</h2>
+    <p>The coefficients of binary number systems have two possible values: 0 and 1. Each coefficient is multiplied by the power of 2. For example, the decimal equivalent of the binary number 10110₂ is 22 as shown in the multiplication of the coefficients by the power of 2 as below:</p>
+
+    <div class="math-card">
+        <div class="math-grid">
+            <div>1</div><div>0</div><div>1</div><div>1</div><div>0</div>
+        </div>
+        <div class="math-grid" style="color: #555; font-size: 0.95rem;">
+            <div>2⁴</div><div>2³</div><div>2²</div><div>2¹</div><div>2⁰</div>
+        </div>
+        <div class="math-grid" style="color: #777; font-size: 0.9rem;">
+            <div>16</div><div>8</div><div>4</div><div>2</div><div>1</div>
+        </div>
+        <div class="math-row">1 x 16 &nbsp;&nbsp; 0 x 8 &nbsp;&nbsp; 1 x 4 &nbsp;&nbsp; 1 x 2 &nbsp;&nbsp; 0 x 1</div>
+        <div class="math-row">16 + 0 + 4 + 2 + 0</div>
+        <div class="final-answer">22<sub>10</sub></div>
+    </div>
+
+
+    <h2>Octal Number System</h2>
+    <p>The octal number system has a base, or radix as 8. As a base 8 system, octal requires 8 individual symbols to represent all of its digits, from 0 through 7. To convert an octal number to a decimal number, multiply each coefficient with the power of 8. For example, 1213₈ in octal is 651 in decimal as shown below:</p>
+
+    <div class="math-card">
+        <div class="math-grid">
+            <div>1</div><div>2</div><div>1</div><div>3</div>
+        </div>
+        <div class="math-grid" style="color: #555; font-size: 0.95rem;">
+            <div>8³</div><div>8²</div><div>8¹</div><div>8⁰</div>
+        </div>
+        <div class="math-grid" style="color: #777; font-size: 0.9rem;">
+            <div>512</div><div>64</div><div>8</div><div>1</div>
+        </div>
+        <div class="math-row">1 x 512 &nbsp;&nbsp;&nbsp;&nbsp; 2 x 64 &nbsp;&nbsp;&nbsp;&nbsp; 1 x 8 &nbsp;&nbsp;&nbsp;&nbsp; 3 x 1</div>
+        <div class="math-row">512 + 128 + 8 + 3</div>
+        <div class="final-answer">651<sub>10</sub></div>
+    </div>
+
+
+    <h2>Hexadecimal Number System</h2>
+    <p>Hexadecimal or Hex is a base 16 number system. Hexadecimal uses the standard 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, A, B, C, D, E and F to represent numbers. The A, B, C, D, E, F which is mapped out to values of 10, 11, 12, 13, 14, and 15 respectively. Hexadecimal number systems are used in computers to reduce the large-sized strings of the binary system. It is commonly used in computer programming.</p>
+    <p>The decimal equivalent of the hexadecimal number 4B5₁₆ is 1205 as shown in the multiplication of the coefficients by powers of 16 below:</p>
+
+    <div class="math-card">
+        <div class="math-grid">
+            <div>4</div><div>B</div><div>5</div>
+        </div>
+        <div class="math-grid" style="color: #555; font-size: 0.95rem;">
+            <div>16²</div><div>16¹</div><div>16⁰</div>
+        </div>
+        <div class="math-grid" style="color: #777; font-size: 0.9rem;">
+            <div>256</div><div>16</div><div>1</div>
+        </div>
+        <div class="math-row">4 x 256 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 11 x 16 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 5 x 1</div>
+        <div class="math-row">1024 + 176 + 5</div>
+        <div class="final-answer">1205<sub>10</sub></div>
+    </div>
+
+
+    <h2>Activity 1</h2>
+    <p>Explain that computers use Hex to identify colour codes and direct the students to the following website (or suitable alternative):</p>
+    <div class="link-section">
+        🔗 <a href="http://www.w3schools.com/colors/colors_names.asp" target="_blank">http://www.w3schools.com/colors/colors_names.asp</a>
+    </div>
+    <p>The students use the space provided to record the names of five colours and their hex representations.</p>
+    
+    <p>Now direct students to the following link (or suitable alternative):</p>
+    <div class="link-section">
+        🔗 <a href="http://www.w3schools.com/colors/colors_mixer.asp" target="_blank">http://www.w3schools.com/colors/colors_mixer.asp</a>
+    </div>
+    <p>Students may use the colour mixer to mix two colours. Instruct them to find a hex code for a colour in the middle of the spectrum and use the colour converter to check the RGB values.</p>
+    <p>Students record their findings in the table provided.</p>
+
+
+    <h2>Activity 2</h2>
+    <p>Hex is also good for handling large numbers, for example: 56,471 is <strong>DC97</strong> in Hex, a digit shorter.</p>
+    
+    <p><em>Let's Practise:</em> Using an online number converter, complete the following table.</p>
+
+    <div class="global-controls">
+        <button class="control-btn" onclick="revealAll()">Reveal Entire Table</button>
+        <button class="control-btn" style="background-color:#7f7f7f;" onclick="resetAll()">Reset Table</button>
+    </div>
+
+    <table class="activity-table">
+        <thead>
+            <tr>
+                <th>Binary</th>
+                <th>Octal</th>
+                <th>Denary</th>
+                <th>Hex</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>10110</td>
+                <td>26</td>
+                <td>22</td>
+                <td class="reveal-cell"><button class="reveal-btn" onclick="revealCell(this)">Reveal</button><span class="answer-text">16</span></td>
+            </tr>
+            <tr>
+                <td>1100</td>
+                <td class="reveal-cell"><button class="reveal-btn" onclick="revealCell(this)">Reveal</button><span class="answer-text">14</span></td>
+                <td>12</td>
+                <td>C</td>
+            </tr>
+            <tr>
+                <td>1011101</td>
+                <td>135</td>
+                <td class="reveal-cell"><button class="reveal-btn" onclick="revealCell(this)">Reveal</button><span class="answer-text">93</span></td>
+                <td>5D</td>
+            </tr>
+            <tr>
+                <td>10111011010</td>
+                <td class="reveal-cell"><button class="reveal-btn" onclick="revealCell(this)">Reveal</button><span class="answer-text">2731</span></td>
+                <td class="reveal-cell"><button class="reveal-btn" onclick="revealCell(this)">Reveal</button><span class="answer-text">1498</span></td>
+                <td>5DA</td>
+            </tr>
+            <tr>
+                <td>11111</td>
+                <td>37</td>
+                <td>31</td>
+                <td class="reveal-cell"><button class="reveal-btn" onclick="revealCell(this)">Reveal</button><span class="answer-text">1F</span></td>
+            </tr>
+            <tr>
+                <td>1000001</td>
+                <td>101</td>
+                <td>65</td>
+                <td>41</td>
+            </tr>
+            <tr>
+                <td class="reveal-cell"><button class="reveal-btn" onclick="revealCell(this)">Reveal</button><span class="answer-text">1011010</span></td>
+                <td class="reveal-cell"><button class="reveal-btn" onclick="revealCell(this)">Reveal</button><span class="answer-text">132</span></td>
+                <td>90</td>
+                <td>5A</td>
+            </tr>
+            <tr>
+                <td class="reveal-cell"><button class="reveal-btn" onclick="revealCell(this)">Reveal</button><span class="answer-text">111100</span></td>
+                <td>74</td>
+                <td>60</td>
+                <td>3C</td>
+            </tr>
+            <tr>
+                <td>11011101110110</td>
+                <td>33566</td>
+                <td class="reveal-cell"><button class="reveal-btn" onclick="revealCell(this)">Reveal</button><span class="answer-text">14198</span></td>
+                <td>3776</td>
+            </tr>
+            <tr>
+                <td>101011111</td>
+                <td class="reveal-cell"><button class="reveal-btn" onclick="revealCell(this)">Reveal</button><span class="answer-text">537</span></td>
+                <td>351</td>
+                <td class="reveal-cell"><button class="reveal-btn" onclick="revealCell(this)">Reveal</button><span class="answer-text">15F</span></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>Check your answers with your classmate and then your teacher. Make sure your answers are correct! You will use this table next lesson.</p>
+
+    <div class="note-box">
+        <strong>Solution Insight & Teacher Note:</strong>
+        <p>As a point of interest you may choose to discuss the largest number that can be written in hex: <br>
+        <strong>7FFF, FFFF₁₆</strong> which is equivalent to <strong>2,147,483,647</strong> in denary.</p>
+        <p>Direct students to the following online conversion tool, or suitable alternative:</p>
+        🔗 <a href="http://codebeautify.org/all-number-converter" target="_blank">http://codebeautify.org/all-number-converter</a>
+    </div>
+
+    <div class="footer">
+        <div class="trailblazers-logo">
+            🌐 Trailblazers
+        </div>
+        <div>Ensure all the students have completed the table correctly as they will be using this data next lesson.</div>
+    </div>
+</div>
+
+<script>
+    function revealCell(button) {
+        const cell = button.parentElement;
+        cell.classList.add('revealed');
+    }
+
+    function revealAll() {
+        const cells = document.querySelectorAll('.reveal-cell');
+        cells.forEach(cell => {
+            cell.classList.add('revealed');
+        });
+    }
+
+    function resetAll() {
+        const cells = document.querySelectorAll('.reveal-cell');
+        cells.forEach(cell => {
+            cell.classList.remove('revealed');
+        });
+    }
+</script>
+
+</body>
+</html>
