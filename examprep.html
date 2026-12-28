@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Computer Science — Classroom Study Notes</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Fira Code -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    code, pre, .font-mono {
+      font-family: 'Fira Code', monospace;
+    }
+    /* Copy-Friendly Note Mode overrides */
+    body.note-mode .interactive-widget {
+      display: none !important;
+    }
+    body.note-mode .module-section {
+      display: block !important;
+      margin-bottom: 1.75rem !important;
+      page-break-inside: avoid;
+    }
+    body.note-mode .tab-nav {
+      display: none !important;
+    }
+    body.note-mode .step-hidden {
+      opacity: 1 !important;
+      max-height: 500px !important;
+      transform: none !important;
+      filter: none !important;
+    }
+    body.note-mode .step-controls {
+      display: none !important;
+    }
+    /* Smooth step reveal */
+    .step-item {
+      transition: all 0.35s ease;
+    }
+    .step-hidden {
+      opacity: 0.12;
+      filter: blur(4px);
+      user-select: none;
+    }
+    /* Stack & Queue animations */
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.85) translateY(-8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .item-enter {
+      animation: popIn 0.25s ease-out forwards;
+    }
+    /* Print friendly */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; }
+      .module-section { display: block !important; box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+      .step-hidden { opacity: 1 !important; filter: none !important; }
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { height: 6px; width: 6px; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header Bar -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
+          CS
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold text-slate-900 leading-tight">Interactive Classroom Study Notes</h1>
+          <p class="text-xs text-slate-500">SmartBoard Teaching Guide &amp; Notebook Reference</p>
+        </div>
+      </div>
+
+      <!-- Mode Controls -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="toggleNoteModeBtn" type="button"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold border border-slate-300 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 hover:text-indigo-700 transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span id="noteModeLabel">Copy-Friendly Note Mode</span>
+        </button>
+        <button onclick="window.print()" type="button"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-white hover:bg-slate-700 transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          Print
+        </button>
+      </div>
+    </div>
+
+    <!-- Module Navigation Tabs -->
+    <nav class="tab-nav max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-3 flex gap-2 overflow-x-auto">
+      <button data-tab="mod1" class="nav-tab shrink-0 px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white shadow-sm transition cursor-pointer">
+        1. Stack &amp; Queue
+      </button>
+      <button data-tab="mod2" class="nav-tab shrink-0 px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+        2. Boolean &amp; Logic Gates
+      </button>
+      <button data-tab="mod3" class="nav-tab shrink-0 px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+        3. Number Conversions
+      </button>
+      <button data-tab="mod4" class="nav-tab shrink-0 px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+        4. Python: Eligibility
+      </button>
+      <button data-tab="mod5" class="nav-tab shrink-0 px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+        5. AR/VR in R&amp;D
+      </button>
+      <button data-tab="mod6" class="nav-tab shrink-0 px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+        6. Open vs. Closed Systems
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1">
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 1: DATA STRUCTURES - STACK VS. QUEUE                           -->
+    <!-- ===================================================================== -->
+    <section id="mod1" class="module-section bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8">
+      <div class="flex flex-wrap items-center gap-3 mb-4">
+        <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold uppercase tracking-wider">Module 1</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Data Structures: Stack vs. Queue</h2>
+      </div>
+      <p class="text-slate-600 text-base sm:text-lg mb-6">
+        Linear data structures organize elements in a sequence. The two most fundamental linear structures differ by the order in which items are added and removed.
+      </p>
+
+      <!-- Key Concept Cards -->
+      <div class="grid md:grid-cols-2 gap-6 mb-8">
+        <!-- Stack Note Card -->
+        <div class="rounded-2xl border border-indigo-200 bg-indigo-50/50 p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-xl font-bold text-indigo-900">Stack</h3>
+            <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold">LIFO: Last-In, First-Out</span>
+          </div>
+          <p class="text-slate-700 text-sm sm:text-base mb-3">
+            A Stack is a linear data structure where the <strong>most recently added</strong> item is the first one to be removed—just like a stack of plates. All insertions and deletions happen at a single end called the <strong>Top</strong>.
+          </p>
+          <ul class="space-y-1.5 text-sm sm:text-base text-slate-700">
+            <li><span class="font-semibold text-indigo-800">Push:</span> Insert an element onto the top of the stack.</li>
+            <li><span class="font-semibold text-indigo-800">Pop:</span> Remove the element from the top of the stack.</li>
+            <li><span class="font-semibold text-indigo-800">Peek (Top):</span> View the top element without removing it.</li>
+          </ul>
+          <div class="mt-4 pt-3 border-t border-indigo-200/80 text-sm text-indigo-950">
+            <strong>Real-World Applications:</strong> Undo/Redo feature in text editors, Browser Back button history, Function Call Stack in programming.
+          </div>
+        </div>
+
+        <!-- Queue Note Card -->
+        <div class="rounded-2xl border border-teal-200 bg-teal-50/50 p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-xl font-bold text-teal-900">Queue</h3>
+            <span class="px-2.5 py-1 rounded-lg bg-teal-600 text-white text-xs font-bold">FIFO: First-In, First-Out</span>
+          </div>
+          <p class="text-slate-700 text-sm sm:text-base mb-3">
+            A Queue is a linear data structure where the <strong>first item added</strong> is the first one to be removed—just like customers waiting in line. Items enter at the <strong>Rear</strong> and leave from the <strong>Front</strong>.
+          </p>
+          <ul class="space-y-1.5 text-sm sm:text-base text-slate-700">
+            <li><span class="font-semibold text-teal-800">Enqueue:</span> Insert an element at the rear (back) of the queue.</li>
+            <li><span class="font-semibold text-teal-800">Dequeue:</span> Remove an element from the front of the queue.</li>
+            <li><span class="font-semibold text-teal-800">Front:</span> View the first element waiting to be served.</li>
+          </ul>
+          <div class="mt-4 pt-3 border-t border-teal-200/80 text-sm text-teal-950">
+            <strong>Real-World Applications:</strong> Bank ticket/token system, Printer spooler queue, CPU task scheduling.
+          </div>
+        </div>
+      </div>
+
+      <!-- Comparison Table -->
+      <h3 class="text-lg font-bold text-slate-900 mb-3">Comparison Summary Table (Copy into Notebook)</h3>
+      <div class="overflow-x-auto rounded-xl border border-slate-200 mb-8">
+        <table class="w-full text-left border-collapse text-sm sm:text-base">
+          <thead>
+            <tr class="bg-slate-800 text-white">
+              <th class="p-3.5 font-semibold">Feature</th>
+              <th class="p-3.5 font-semibold">Stack</th>
+              <th class="p-3.5 font-semibold">Queue</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 bg-white">
+            <tr class="hover:bg-slate-50">
+              <td class="p-3.5 font-semibold text-slate-800">Working Principle</td>
+              <td class="p-3.5 text-slate-700"><strong>LIFO</strong> (Last-In, First-Out)</td>
+              <td class="p-3.5 text-slate-700"><strong>FIFO</strong> (First-In, First-Out)</td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="p-3.5 font-semibold text-slate-800">Main Operations</td>
+              <td class="p-3.5 text-slate-700">Push, Pop, Peek</td>
+              <td class="p-3.5 text-slate-700">Enqueue, Dequeue, Front</td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="p-3.5 font-semibold text-slate-800">Insertion / Removal Ends</td>
+              <td class="p-3.5 text-slate-700">Both occur at the <strong>same end</strong> (Top)</td>
+              <td class="p-3.5 text-slate-700">Insert at <strong>Rear</strong>, remove from <strong>Front</strong></td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="p-3.5 font-semibold text-slate-800">Real-World Computer Applications</td>
+              <td class="p-3.5 text-slate-700">Undo/Redo in editors, Browser Back button, Call Stack</td>
+              <td class="p-3.5 text-slate-700">Bank ticket system, Printer spooler, CPU scheduling</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive Simulator -->
+      <div class="interactive-widget grid md:grid-cols-2 gap-6 bg-slate-50 border border-slate-200 rounded-2xl p-5">
+        <!-- Stack Visualizer -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="font-bold text-slate-900">Interactive Stack Simulator (LIFO)</h4>
+            <div class="flex gap-2">
+              <button id="stackPushBtn" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs sm:text-sm font-semibold hover:bg-indigo-700 cursor-pointer">+ Push</button>
+              <button id="stackPopBtn" class="px-3 py-1.5 rounded-lg bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold hover:bg-slate-300 cursor-pointer">- Pop</button>
+            </div>
+          </div>
+          <div id="stackContainer" class="h-52 border-x-4 border-b-4 border-indigo-400 rounded-b-xl bg-white p-3 flex flex-col-reverse gap-2 overflow-y-auto items-center">
+            <!-- JS populates stack items -->
+          </div>
+          <p id="stackStatus" class="text-xs text-slate-500 mt-2 font-medium">Status: Ready (Click Push to add to Top).</p>
+        </div>
+
+        <!-- Queue Visualizer -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="font-bold text-slate-900">Interactive Queue Simulator (FIFO)</h4>
+            <div class="flex gap-2">
+              <button id="queueEnqBtn" class="px-3 py-1.5 rounded-lg bg-teal-600 text-white text-xs sm:text-sm font-semibold hover:bg-teal-700 cursor-pointer">+ Enqueue</button>
+              <button id="queueDeqBtn" class="px-3 py-1.5 rounded-lg bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold hover:bg-slate-300 cursor-pointer">- Dequeue</button>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-bold text-teal-700 mb-1.5 justify-between px-1">
+            <span>&larr; FRONT (Serve Next)</span>
+            <span>REAR (Join Here) &larr;</span>
+          </div>
+          <div id="queueContainer" class="h-44 border-y-4 border-teal-400 bg-white p-3 flex items-center gap-2.5 overflow-x-auto rounded-lg">
+            <!-- JS populates queue items -->
+          </div>
+          <p id="queueStatus" class="text-xs text-slate-500 mt-2 font-medium">Status: Ready (Click Enqueue to add bank token).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 2: BOOLEAN LOGIC & UNIVERSAL GATES                             -->
+    <!-- ===================================================================== -->
+    <section id="mod2" class="module-section hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8">
+      <div class="flex flex-wrap items-center gap-3 mb-4">
+        <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold uppercase tracking-wider">Module 2</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Boolean Logic &amp; Universal Gates</h2>
+      </div>
+
+      <!-- Universal Gates Explanation -->
+      <div class="rounded-2xl border border-amber-200 bg-amber-50/60 p-5 mb-8">
+        <h3 class="text-lg font-bold text-amber-950 mb-1">What are Universal Gates?</h3>
+        <p class="text-slate-800 text-sm sm:text-base">
+          <strong>NAND</strong> and <strong>NOR</strong> are called <strong>Universal Gates</strong> because any Boolean circuit or basic logic gate (AND, OR, NOT) can be constructed using <em>only</em> NAND gates or <em>only</em> NOR gates. This reduces manufacturing cost and simplifies digital circuit design.
+        </p>
+      </div>
+
+      <!-- NAND vs NOR Interactive Profile Toggle -->
+      <div class="mb-10">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <h3 class="text-lg font-bold text-slate-900">Universal Gate Profile</h3>
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 interactive-widget">
+            <button id="showNandBtn" class="px-4 py-1.5 rounded-lg text-sm font-bold bg-indigo-600 text-white shadow-sm cursor-pointer">NAND Gate</button>
+            <button id="showNorBtn" class="px-4 py-1.5 rounded-lg text-sm font-bold text-slate-700 hover:text-slate-900 cursor-pointer">NOR Gate</button>
+          </div>
+        </div>
+
+        <div id="gateProfileCard" class="grid md:grid-cols-3 gap-6 rounded-2xl border border-slate-200 bg-slate-50 p-5 items-center">
+          <!-- Definition & Expression -->
+          <div>
+            <span id="gateBadge" class="inline-block px-2.5 py-1 rounded-md bg-indigo-100 text-indigo-800 text-xs font-bold mb-2">NOT + AND</span>
+            <h4 id="gateTitle" class="text-2xl font-extrabold text-slate-900 mb-2">NAND Gate</h4>
+            <p id="gateDef" class="text-slate-700 text-sm sm:text-base mb-4">
+              Produces a LOW (<strong>0</strong>) output only when <strong>all</strong> inputs are HIGH (1). Otherwise, the output is HIGH (1).
+            </p>
+            <div class="bg-white border border-slate-200 rounded-xl px-4 py-3 text-center">
+              <div class="text-xs uppercase font-bold text-slate-400 tracking-wider mb-1">Algebraic Expression</div>
+              <div id="gateExpr" class="text-xl font-mono font-bold text-indigo-700">Y = (A &middot; B)'</div>
+            </div>
+          </div>
+
+          <!-- Crisp SVG Gate Symbol -->
+          <div class="flex flex-col items-center justify-center bg-white border border-slate-200 rounded-xl p-5">
+            <div class="text-xs uppercase font-bold text-slate-400 tracking-wider mb-2">Circuit Symbol</div>
+            <svg id="gateSvg" viewBox="0 0 240 120" class="w-full max-w-[220px] h-auto">
+              <!-- Populated by JS -->
+            </svg>
+          </div>
+
+          <!-- Truth Table -->
+          <div class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+            <div class="bg-slate-800 text-white text-xs uppercase font-bold tracking-wider px-4 py-2 text-center">Truth Table</div>
+            <table class="w-full text-center text-sm sm:text-base font-mono">
+              <thead class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                <tr>
+                  <th class="py-2">A</th>
+                  <th class="py-2">B</th>
+                  <th id="ttHeaderY" class="py-2 text-indigo-700">Y = (A&middot;B)'</th>
+                </tr>
+              </thead>
+              <tbody id="gateTruthBody" class="divide-y divide-slate-100">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Logic Circuit Diagram -->
+      <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900">Logic Circuit Diagram</h3>
+            <p class="text-sm text-slate-600">Expression: <span class="font-mono font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">Y = (A + B &middot; C) &middot; (C + D')</span></p>
+          </div>
+          <!-- Input Toggle Switches -->
+          <div class="interactive-widget flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold uppercase text-slate-500 mr-1">Toggle Inputs:</span>
+            <button data-input="A" class="logic-btn px-3 py-1.5 rounded-lg font-mono font-bold text-sm border-2 bg-slate-200 border-slate-300 text-slate-800 cursor-pointer">A = 0</button>
+            <button data-input="B" class="logic-btn px-3 py-1.5 rounded-lg font-mono font-bold text-sm border-2 bg-slate-200 border-slate-300 text-slate-800 cursor-pointer">B = 0</button>
+            <button data-input="C" class="logic-btn px-3 py-1.5 rounded-lg font-mono font-bold text-sm border-2 bg-slate-200 border-slate-300 text-slate-800 cursor-pointer">C = 0</button>
+            <button data-input="D" class="logic-btn px-3 py-1.5 rounded-lg font-mono font-bold text-sm border-2 bg-slate-200 border-slate-300 text-slate-800 cursor-pointer">D = 0</button>
+          </div>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-xl p-3 sm:p-5 overflow-x-auto">
+          <svg id="circuitSvg" viewBox="0 0 760 280" class="w-full min-w-[600px] h-auto">
+            <!-- Wires (Dynamic colors updated by JS) -->
+            <!-- Input A -> Top OR -->
+            <path id="w-A" d="M 60 40 H 320 V 72 H 360" fill="none" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" />
+            <!-- Input B -> AND1 -->
+            <path id="w-B" d="M 60 100 H 190" fill="none" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" />
+            <!-- Input C -> AND1 & Bottom OR -->
+            <path id="w-C1" d="M 60 160 H 150 V 128 H 190" fill="none" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" />
+            <path id="w-C2" d="M 150 160 H 360" fill="none" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" />
+            <circle id="dot-C" cx="150" cy="160" r="5" fill="#94a3b8" />
+            <!-- Input D -> NOT -->
+            <path id="w-D" d="M 60 220 H 190" fill="none" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" />
+
+            <!-- Intermediate Wires -->
+            <!-- AND1 (B·C) -> Top OR -->
+            <path id="w-BC" d="M 260 114 H 320 V 100 H 360" fill="none" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" />
+            <!-- NOT (D') -> Bottom OR -->
+            <path id="w-Dp" d="M 255 220 H 320 V 192 H 360" fill="none" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" />
+            <!-- Top OR (A+B·C) -> Final AND -->
+            <path id="w-T1" d="M 435 86 H 510 V 122 H 555" fill="none" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" />
+            <!-- Bottom OR (C+D') -> Final AND -->
+            <path id="w-T2" d="M 435 176 H 510 V 150 H 555" fill="none" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" />
+            <!-- Final Output Y -->
+            <path id="w-Y" d="M 625 136 H 690" fill="none" stroke="#94a3b8" stroke-width="5" stroke-linecap="round" />
+
+            <!-- Input Labels -->
+            <text x="20" y="46" font-family="Fira Code" font-size="16" font-weight="700" fill="#0f172a">A</text>
+            <text x="20" y="106" font-family="Fira Code" font-size="16" font-weight="700" fill="#0f172a">B</text>
+            <text x="20" y="166" font-family="Fira Code" font-size="16" font-weight="700" fill="#0f172a">C</text>
+            <text x="20" y="226" font-family="Fira Code" font-size="16" font-weight="700" fill="#0f172a">D</text>
+
+            <!-- Gate: AND (B · C) -->
+            <path d="M 190 88 H 225 A 26 26 0 0 1 225 140 H 190 Z" fill="#f8fafc" stroke="#1e293b" stroke-width="3" />
+            <text x="202" y="119" font-family="Inter" font-size="11" font-weight="700" fill="#334155">AND</text>
+
+            <!-- Gate: NOT (D') -->
+            <polygon points="190,198 190,242 238,220" fill="#f8fafc" stroke="#1e293b" stroke-width="3" />
+            <circle cx="246" cy="220" r="7" fill="#f8fafc" stroke="#1e293b" stroke-width="3" />
+            <text x="196" y="225" font-family="Inter" font-size="10" font-weight="700" fill="#334155">NOT</text>
+
+            <!-- Gate: Top OR (A + B·C) -->
+            <path d="M 355 58 Q 375 86 355 114 Q 405 114 435 86 Q 405 58 355 58 Z" fill="#f8fafc" stroke="#1e293b" stroke-width="3" />
+            <text x="382" y="91" font-family="Inter" font-size="11" font-weight="700" fill="#334155">OR</text>
+
+            <!-- Gate: Bottom OR (C + D') -->
+            <path d="M 355 148 Q 375 176 355 204 Q 405 204 435 176 Q 405 148 355 148 Z" fill="#f8fafc" stroke="#1e293b" stroke-width="3" />
+            <text x="382" y="181" font-family="Inter" font-size="11" font-weight="700" fill="#334155">OR</text>
+
+            <!-- Gate: Final AND -->
+            <path d="M 555 106 H 590 A 30 30 0 0 1 590 166 H 555 Z" fill="#f8fafc" stroke="#1e293b" stroke-width="3" />
+            <text x="566" y="141" font-family="Inter" font-size="11" font-weight="700" fill="#334155">AND</text>
+
+            <!-- Intermediate Output Badges -->
+            <text id="lbl-BC" x="275" y="102" font-family="Fira Code" font-size="12" font-weight="700" fill="#475569">B·C=0</text>
+            <text id="lbl-Dp" x="268" y="210" font-family="Fira Code" font-size="12" font-weight="700" fill="#475569">D'=1</text>
+            <text id="lbl-T1" x="445" y="75" font-family="Fira Code" font-size="12" font-weight="700" fill="#475569">T1=0</text>
+            <text id="lbl-T2" x="445" y="165" font-family="Fira Code" font-size="12" font-weight="700" fill="#475569">T2=1</text>
+
+            <!-- Final Output Y Node -->
+            <circle id="outNode" cx="712" cy="136" r="22" fill="#e2e8f0" stroke="#64748b" stroke-width="3" />
+            <text id="outVal" x="712" y="142" text-anchor="middle" font-family="Fira Code" font-size="18" font-weight="800" fill="#0f172a">0</text>
+            <text x="712" y="176" text-anchor="middle" font-family="Inter" font-size="12" font-weight="700" fill="#334155">Output Y</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 3: NUMBER SYSTEM CONVERSIONS                                   -->
+    <!-- ===================================================================== -->
+    <section id="mod3" class="module-section hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-bold uppercase tracking-wider">Module 3</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Number System Conversions</h2>
+        </div>
+        <!-- Step-by-Step Reveal Controls -->
+        <div class="step-controls flex items-center gap-2">
+          <button id="revealNextBtn" class="px-4 py-2 rounded-xl bg-teal-600 text-white text-sm font-bold hover:bg-teal-700 cursor-pointer shadow-sm">
+            Reveal Next Step &rarr;
+          </button>
+          <button id="revealAllBtn" class="px-3.5 py-2 rounded-xl bg-slate-200 text-slate-800 text-sm font-semibold hover:bg-slate-300 cursor-pointer">
+            Show All
+          </button>
+          <button id="resetStepsBtn" class="px-3.5 py-2 rounded-xl border border-slate-300 text-slate-600 text-sm font-semibold hover:bg-slate-50 cursor-pointer">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-6">
+        <!-- Worked Example 1: Binary to Octal -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-lg font-bold text-slate-900">Binary &rarr; Octal (3-Bit Grouping)</h3>
+            <span class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-800 font-mono text-xs font-bold">(10110111011)<sub>2</sub></span>
+          </div>
+          <p class="text-sm text-slate-600 mb-4">Rule: Group binary digits into <strong>sets of 3 bits</strong> starting from the <strong>right</strong>. Pad leading zeros on the left if needed.</p>
+
+          <div class="space-y-3 font-mono text-sm sm:text-base">
+            <div class="conv-step step-item step-hidden bg-white border border-slate-200 rounded-xl p-3">
+              <div class="text-xs font-sans font-bold text-slate-400 uppercase mb-1">Step 1: Group into 3 bits from right (pad 0)</div>
+              <div class="tracking-widest font-bold text-slate-800"><span class="text-rose-600">0</span>10 &nbsp;|&nbsp; 110 &nbsp;|&nbsp; 111 &nbsp;|&nbsp; 011</div>
+            </div>
+            <div class="conv-step step-item step-hidden bg-white border border-slate-200 rounded-xl p-3">
+              <div class="text-xs font-sans font-bold text-slate-400 uppercase mb-1">Step 2: Convert each 3-bit group to octal</div>
+              <div class="grid grid-cols-4 gap-2 text-center font-bold">
+                <div class="bg-indigo-50 rounded-lg py-1.5">010 = <span class="text-indigo-700">2</span></div>
+                <div class="bg-indigo-50 rounded-lg py-1.5">110 = <span class="text-indigo-700">6</span></div>
+                <div class="bg-indigo-50 rounded-lg py-1.5">111 = <span class="text-indigo-700">7</span></div>
+                <div class="bg-indigo-50 rounded-lg py-1.5">011 = <span class="text-indigo-700">3</span></div>
+              </div>
+            </div>
+            <div class="conv-step step-item step-hidden bg-indigo-600 text-white rounded-xl p-3 text-center font-bold text-lg">
+              Result: (10110111011)<sub>2</sub> = (2673)<sub>8</sub>
+            </div>
+          </div>
+        </div>
+
+        <!-- Worked Example 2: Binary to Hexadecimal -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-lg font-bold text-slate-900">Binary &rarr; Hexadecimal (4-Bit Grouping)</h3>
+            <span class="px-2.5 py-1 rounded-lg bg-teal-100 text-teal-800 font-mono text-xs font-bold">(10110111011)<sub>2</sub></span>
+          </div>
+          <p class="text-sm text-slate-600 mb-4">Rule: Group binary digits into <strong>sets of 4 bits</strong> starting from the <strong>right</strong>. Use A=10, B=11, C=12, D=13, E=14, F=15.</p>
+
+          <div class="space-y-3 font-mono text-sm sm:text-base">
+            <div class="conv-step step-item step-hidden bg-white border border-slate-200 rounded-xl p-3">
+              <div class="text-xs font-sans font-bold text-slate-400 uppercase mb-1">Step 1: Group into 4 bits from right (pad 0)</div>
+              <div class="tracking-widest font-bold text-slate-800"><span class="text-rose-600">0</span>101 &nbsp;|&nbsp; 1011 &nbsp;|&nbsp; 1011</div>
+            </div>
+            <div class="conv-step step-item step-hidden bg-white border border-slate-200 rounded-xl p-3">
+              <div class="text-xs font-sans font-bold text-slate-400 uppercase mb-1">Step 2: Convert each 4-bit group to hex</div>
+              <div class="grid grid-cols-3 gap-2 text-center font-bold">
+                <div class="bg-teal-50 rounded-lg py-1.5">0101 = <span class="text-teal-700">5</span></div>
+                <div class="bg-teal-50 rounded-lg py-1.5">1011 = 11 = <span class="text-teal-700">B</span></div>
+                <div class="bg-teal-50 rounded-lg py-1.5">1011 = 11 = <span class="text-teal-700">B</span></div>
+              </div>
+            </div>
+            <div class="conv-step step-item step-hidden bg-teal-600 text-white rounded-xl p-3 text-center font-bold text-lg">
+              Result: (10110111011)<sub>2</sub> = (5BB)<sub>16</sub>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Worked Example 3: Octal to Decimal -->
+      <div class="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 class="text-lg font-bold text-slate-900">Octal &rarr; Decimal (Positional Weight Method)</h3>
+          <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-mono text-xs font-bold">(356)<sub>8</sub></span>
+        </div>
+        <p class="text-sm text-slate-600 mb-4">Rule: Multiply each octal digit by powers of <strong>8</strong> (8<sup>2</sup>, 8<sup>1</sup>, 8<sup>0</sup>) from right to left, then sum the products.</p>
+
+        <div class="space-y-3 font-mono text-sm sm:text-base">
+          <div class="conv-step step-item step-hidden bg-white border border-slate-200 rounded-xl p-3.5">
+            <div class="text-xs font-sans font-bold text-slate-400 uppercase mb-1">Step 1: Expand with positional weights</div>
+            <div class="font-bold text-slate-800">(3 &times; 8<sup>2</sup>) + (5 &times; 8<sup>1</sup>) + (6 &times; 8<sup>0</sup>)</div>
+          </div>
+          <div class="conv-step step-item step-hidden bg-white border border-slate-200 rounded-xl p-3.5">
+            <div class="text-xs font-sans font-bold text-slate-400 uppercase mb-1">Step 2: Calculate powers &amp; multiply</div>
+            <div class="font-bold text-slate-800">(3 &times; 64) + (5 &times; 8) + (6 &times; 1) = 192 + 40 + 6</div>
+          </div>
+          <div class="conv-step step-item step-hidden bg-amber-500 text-white rounded-xl p-3.5 text-center font-bold text-lg">
+            Result: (356)<sub>8</sub> = (238)<sub>10</sub>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 4: PYTHON - VOTER ELIGIBILITY & INPUT VALIDATION               -->
+    <!-- ===================================================================== -->
+    <section id="mod4" class="module-section hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8">
+      <div class="flex flex-wrap items-center gap-3 mb-4">
+        <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold uppercase tracking-wider">Module 4</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Python: Voter Eligibility &amp; Input Validation</h2>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-6 mb-6">
+        <!-- Version 1: Basic -->
+        <div>
+          <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-2">Version 1: Basic Eligibility Check</h3>
+          <pre class="bg-slate-900 text-slate-100 rounded-2xl p-4 sm:p-5 text-xs sm:text-sm overflow-x-auto leading-relaxed"><code><span class="text-slate-400"># Ask the user for their name and age</span>
+name = <span class="text-sky-300">input</span>(<span class="text-emerald-300">"Enter your name: "</span>)
+age = <span class="text-sky-300">int</span>(<span class="text-sky-300">input</span>(<span class="text-emerald-300">"Enter your age: "</span>))
+
+<span class="text-slate-400"># Check voting eligibility</span>
+<span class="text-purple-300">if</span> age >= <span class="text-amber-300">18</span>:
+    <span class="text-sky-300">print</span>(<span class="text-emerald-300">f"Hello {name}, you are eligible to vote!"</span>)
+<span class="text-purple-300">else</span>:
+    <span class="text-sky-300">print</span>(<span class="text-emerald-300">f"Sorry {name}, you are not eligible to vote yet."</span>)</code></pre>
+        </div>
+
+        <!-- Version 2: Improved Validation -->
+        <div>
+          <h3 class="text-sm font-bold uppercase tracking-wider text-teal-600 mb-2">Version 2: Improved (Handles Negative Age)</h3>
+          <pre class="bg-slate-900 text-slate-100 rounded-2xl p-4 sm:p-5 text-xs sm:text-sm overflow-x-auto leading-relaxed"><code>name = <span class="text-sky-300">input</span>(<span class="text-emerald-300">"Enter your name: "</span>)
+age = <span class="text-sky-300">int</span>(<span class="text-sky-300">input</span>(<span class="text-emerald-300">"Enter your age: "</span>))
+
+<span class="text-slate-400"># Validate negative age first</span>
+<span class="text-purple-300">if</span> age < <span class="text-amber-300">0</span>:
+    <span class="text-sky-300">print</span>(<span class="text-emerald-300">"Invalid input! Age cannot be negative."</span>)
+<span class="text-purple-300">elif</span> age >= <span class="text-amber-300">18</span>:
+    <span class="text-sky-300">print</span>(<span class="text-emerald-300">f"Hello {name}, you are eligible to vote!"</span>)
+<span class="text-purple-300">else</span>:
+    <span class="text-sky-300">print</span>(<span class="text-emerald-300">f"Sorry {name}, you are not eligible to vote yet."</span>)</code></pre>
+        </div>
+      </div>
+
+      <!-- Explanation Note -->
+      <div class="rounded-2xl border border-indigo-200 bg-indigo-50/60 p-4 sm:p-5 mb-6">
+        <h4 class="font-bold text-indigo-950 mb-1">Notebook Concept: What happens if a user enters a negative age?</h4>
+        <p class="text-slate-700 text-sm sm:text-base">
+          In Version 1, a negative number like <code>-5</code> is less than <code>18</code>, so the program incorrectly treats it as a valid underage person and prints <em>&ldquo;not eligible to vote yet.&rdquo;</em> Adding an <code>if age &lt; 0:</code> check catches invalid input before testing eligibility. For even better user experience, a <code>while</code> loop can repeatedly prompt the user until a valid non-negative age is entered.
+        </p>
+      </div>
+
+      <!-- Interactive Mini Python Output Simulator -->
+      <div class="interactive-widget rounded-2xl border border-slate-200 bg-slate-50 p-5">
+        <h4 class="font-bold text-slate-900 mb-3">Interactive Python Console Simulator (Version 2)</h4>
+        <div class="flex flex-wrap items-end gap-3 mb-4">
+          <div class="flex-1 min-w-[160px]">
+            <label for="pyName" class="block text-xs font-bold text-slate-600 mb-1">Name</label>
+            <input id="pyName" type="text" value="Aarav" placeholder="Enter name"
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div class="w-36">
+            <label for="pyAge" class="block text-xs font-bold text-slate-600 mb-1">Age (try -5, 15, 20)</label>
+            <input id="pyAge" type="number" value="20"
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <button id="runPyBtn" class="px-5 py-2 rounded-xl bg-indigo-600 text-white text-sm font-bold hover:bg-indigo-700 cursor-pointer shadow-sm">
+            &#9654; Run Program
+          </button>
+        </div>
+        <div class="bg-slate-900 text-emerald-400 font-mono text-sm rounded-xl p-4 min-h-[68px]">
+          <div class="text-slate-500 text-xs mb-1">&gt;&gt;&gt; Console Output:</div>
+          <div id="pyOutput">Hello Aarav, you are eligible to vote!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 5: AR/VR IN RESEARCH & DEVELOPMENT (R&D)                       -->
+    <!-- ===================================================================== -->
+    <section id="mod5" class="module-section hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8">
+      <div class="flex flex-wrap items-center gap-3 mb-4">
+        <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold uppercase tracking-wider">Module 5</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">AR/VR in Research &amp; Development (R&amp;D)</h2>
+      </div>
+
+      <p class="text-slate-700 text-base sm:text-lg mb-6">
+        <strong>Augmented Reality (AR)</strong> and <strong>Virtual Reality (VR)</strong> are transforming R&amp;D by allowing engineers, designers, and scientists to visualize, test, and modify digital 3D models before spending time and money building physical prototypes. For example, a software engineer can wear a VR headset to inspect and test a <strong>virtual car engine prototype</strong> before manufacturing the real engine.
+      </p>
+
+      <h3 class="text-lg font-bold text-slate-900 mb-3">Major Applications</h3>
+      <div class="grid md:grid-cols-2 gap-5 mb-7">
+        <div class="rounded-2xl border border-teal-200 bg-teal-50/60 p-5">
+          <div class="text-xs font-bold uppercase tracking-wider text-teal-700 mb-1">Application 1</div>
+          <h4 class="text-lg font-bold text-slate-900 mb-2">Virtual Prototyping &amp; Design</h4>
+          <p class="text-slate-700 text-sm sm:text-base">
+            Engineers design and test products (such as car engines, aircraft parts, or buildings) inside immersive 3D environments to catch design flaws early and reduce material waste.
+          </p>
+        </div>
+        <div class="rounded-2xl border border-teal-200 bg-teal-50/60 p-5">
+          <div class="text-xs font-bold uppercase tracking-wider text-teal-700 mb-1">Application 2</div>
+          <h4 class="text-lg font-bold text-slate-900 mb-2">Immersive Training &amp; Simulation</h4>
+          <p class="text-slate-700 text-sm sm:text-base">
+            Researchers and technicians safely practice complex or hazardous procedures (such as surgical techniques, chemical lab experiments, or flight simulations) without real-world risk.
+          </p>
+        </div>
+      </div>
+
+      <h3 class="text-lg font-bold text-slate-900 mb-3">Key Limitations</h3>
+      <div class="grid md:grid-cols-2 gap-5">
+        <div class="rounded-2xl border border-amber-200 bg-amber-50/60 p-5">
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">Limitation 1</div>
+          <h4 class="text-lg font-bold text-slate-900 mb-2">High Hardware &amp; Development Cost</h4>
+          <p class="text-slate-700 text-sm sm:text-base">
+            Professional VR headsets, motion-tracking sensors, high-performance computers, and custom 3D software require significant financial investment.
+          </p>
+        </div>
+        <div class="rounded-2xl border border-amber-200 bg-amber-50/60 p-5">
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">Limitation 2</div>
+          <h4 class="text-lg font-bold text-slate-900 mb-2">Motion Sickness &amp; Physical Realism Limits</h4>
+          <p class="text-slate-700 text-sm sm:text-base">
+            Extended use can cause eye strain or motion sickness (cybersickness). Virtual simulations also cannot fully replicate physical sensations like real weight, heat, or material stress.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 6: SYSTEM MODELING - OPEN VS. CLOSED SYSTEMS                   -->
+    <!-- ===================================================================== -->
+    <section id="mod6" class="module-section hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8">
+      <div class="flex flex-wrap items-center gap-3 mb-4">
+        <span class="px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-bold uppercase tracking-wider">Module 6</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">System Modeling: Open vs. Closed Systems</h2>
+      </div>
+      <p class="text-slate-600 text-base sm:text-lg mb-6">
+        In system modeling, systems are classified by how they interact across their boundary with the external environment.
+      </p>
+
+      <!-- Visual SVG Diagram -->
+      <div class="grid md:grid-cols-2 gap-6 mb-8">
+        <!-- Open System SVG -->
+        <div class="rounded-2xl border border-teal-200 bg-teal-50/40 p-5 flex flex-col items-center">
+          <h3 class="text-lg font-bold text-teal-900 mb-2">Open System</h3>
+          <svg viewBox="0 0 360 190" class="w-full max-w-[340px] h-auto">
+            <!-- Environment box -->
+            <rect x="6" y="6" width="348" height="178" rx="16" fill="#f0fdfa" stroke="#99f6e4" stroke-width="2" />
+            <text x="180" y="28" text-anchor="middle" font-family="Inter" font-size="11" font-weight="700" fill="#0f766e">External Environment</text>
+            <!-- Dashed Boundary -->
+            <rect x="90" y="48" width="180" height="106" rx="14" fill="#ffffff" stroke="#0d9488" stroke-width="3" stroke-dasharray="7 5" />
+            <text x="180" y="96" text-anchor="middle" font-family="Inter" font-size="15" font-weight="800" fill="#115e59">OPEN</text>
+            <text x="180" y="116" text-anchor="middle" font-family="Inter" font-size="13" font-weight="700" fill="#0d9488">SYSTEM</text>
+            <!-- Incoming arrow -->
+            <line x1="20" y1="101" x2="86" y2="101" stroke="#0d9488" stroke-width="4" />
+            <polygon points="86,93 102,101 86,109" fill="#0d9488" />
+            <text x="50" y="88" text-anchor="middle" font-family="Inter" font-size="10" font-weight="700" fill="#0f766e">Input</text>
+            <!-- Outgoing arrow -->
+            <line x1="258" y1="101" x2="324" y2="101" stroke="#0d9488" stroke-width="4" />
+            <polygon points="324,93 340,101 324,109" fill="#0d9488" />
+            <text x="305" y="88" text-anchor="middle" font-family="Inter" font-size="10" font-weight="700" fill="#0f766e">Output</text>
+          </svg>
+          <p class="text-xs sm:text-sm text-teal-900 mt-2 text-center font-medium">Energy, matter, or information freely crosses the boundary.</p>
+        </div>
+
+        <!-- Closed System SVG -->
+        <div class="rounded-2xl border border-slate-300 bg-slate-50 p-5 flex flex-col items-center">
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Closed System</h3>
+          <svg viewBox="0 0 360 190" class="w-full max-w-[340px] h-auto">
+            <!-- Environment box -->
+            <rect x="6" y="6" width="348" height="178" rx="16" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2" />
+            <text x="180" y="28" text-anchor="middle" font-family="Inter" font-size="11" font-weight="700" fill="#475569">External Environment</text>
+            <!-- Solid Sealed Boundary -->
+            <rect x="90" y="48" width="180" height="106" rx="14" fill="#ffffff" stroke="#334155" stroke-width="5" />
+            <text x="180" y="96" text-anchor="middle" font-family="Inter" font-size="15" font-weight="800" fill="#0f172a">CLOSED</text>
+            <text x="180" y="116" text-anchor="middle" font-family="Inter" font-size="13" font-weight="700" fill="#475569">SYSTEM</text>
+            <!-- Blocked left arrow -->
+            <line x1="22" y1="101" x2="68" y2="101" stroke="#dc2626" stroke-width="4" />
+            <line x1="74" y1="88" x2="74" y2="114" stroke="#dc2626" stroke-width="4" />
+            <text x="48" y="88" text-anchor="middle" font-family="Inter" font-size="10" font-weight="700" fill="#b91c1c">Blocked</text>
+            <!-- Blocked right arrow -->
+            <line x1="286" y1="88" x2="286" y2="114" stroke="#dc2626" stroke-width="4" />
+            <line x1="292" y1="101" x2="338" y2="101" stroke="#dc2626" stroke-width="4" />
+            <text x="315" y="88" text-anchor="middle" font-family="Inter" font-size="10" font-weight="700" fill="#b91c1c">Blocked</text>
+          </svg>
+          <p class="text-xs sm:text-sm text-slate-700 mt-2 text-center font-medium">Neither energy nor information is exchanged with the environment.</p>
+        </div>
+      </div>
+
+      <!-- Comparison Table -->
+      <div class="overflow-x-auto rounded-xl border border-slate-200">
+        <table class="w-full text-left border-collapse text-sm sm:text-base">
+          <thead>
+            <tr class="bg-slate-800 text-white">
+              <th class="p-3.5 font-semibold">System Type</th>
+              <th class="p-3.5 font-semibold">Definition</th>
+              <th class="p-3.5 font-semibold">Real-World Examples</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 bg-white">
+            <tr class="hover:bg-slate-50">
+              <td class="p-3.5 font-bold text-teal-800">Open System</td>
+              <td class="p-3.5 text-slate-700">Continuously exchanges energy, matter, or information with its external environment and adapts to inputs/feedback.</td>
+              <td class="p-3.5 text-slate-700">Human body, a school/business organization, a natural ecosystem.</td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="p-3.5 font-bold text-slate-800">Closed System</td>
+              <td class="p-3.5 text-slate-700">Exchanges neither energy nor information with its external environment; operates independently inside a sealed boundary.</td>
+              <td class="p-3.5 text-slate-700">A perfectly sealed thermos flask, an isolated laboratory container.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500 no-print">
+    Classroom Study Notes &amp; SmartBoard Guide &bull; Toggle <strong>Copy-Friendly Note Mode</strong> anytime for a compact printable sheet.
+  </footer>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    // -------------------------------------------------------------------------
+    // 1. TAB NAVIGATION & COPY-FRIENDLY NOTE MODE
+    // -------------------------------------------------------------------------
+    const tabs = document.querySelectorAll('.nav-tab');
+    const sections = document.querySelectorAll('.module-section');
+    const noteModeBtn = document.getElementById('toggleNoteModeBtn');
+    const noteModeLabel = document.getElementById('noteModeLabel');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.tab;
+        tabs.forEach(t => {
+          t.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
+          t.classList.add('bg-slate-100', 'text-slate-700');
+        });
+        tab.classList.remove('bg-slate-100', 'text-slate-700');
+        tab.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
+
+        sections.forEach(sec => {
+          sec.classList.toggle('hidden', sec.id !== target);
+        });
+      });
+    });
+
+    noteModeBtn.addEventListener('click', () => {
+      const isNoteMode = document.body.classList.toggle('note-mode');
+      noteModeLabel.textContent = isNoteMode ? 'Exit Note Mode' : 'Copy-Friendly Note Mode';
+      noteModeBtn.classList.toggle('bg-indigo-600', isNoteMode);
+      noteModeBtn.classList.toggle('text-white', isNoteMode);
+      if (isNoteMode) {
+        sections.forEach(s => s.classList.remove('hidden'));
+      } else {
+        const activeTab = document.querySelector('.nav-tab.bg-indigo-600')?.dataset.tab || 'mod1';
+        sections.forEach(s => s.classList.toggle('hidden', s.id !== activeTab));
+      }
+    });
+
+    // -------------------------------------------------------------------------
+    // 2. MODULE 1: STACK & QUEUE SIMULATOR
+    // -------------------------------------------------------------------------
+    const stackData = ['Task 1', 'Task 2'];
+    let stackCounter = 3;
+    const queueData = ['Token #101', 'Token #102'];
+    let queueCounter = 103;
+
+    const stackContainer = document.getElementById('stackContainer');
+    const stackStatus = document.getElementById('stackStatus');
+    const queueContainer = document.getElementById('queueContainer');
+    const queueStatus = document.getElementById('queueStatus');
+
+    function renderStack() {
+      stackContainer.innerHTML = '';
+      if (stackData.length === 0) {
+        stackContainer.innerHTML = '<div class="text-slate-400 text-sm my-auto">Stack is empty</div>';
+        return;
+      }
+      stackData.forEach((item, idx) => {
+        const el = document.createElement('div');
+        const isTop = idx === stackData.length - 1;
+        el.className = `item-enter w-full max-w-[200px] py-2 px-4 rounded-xl text-center font-bold text-sm border-2 ${
+          isTop ? 'bg-indigo-600 text-white border-indigo-700 shadow-sm' : 'bg-indigo-100 text-indigo-900 border-indigo-200'
+        }`;
+        el.textContent = isTop ? `${item}  (TOP)` : item;
+        stackContainer.appendChild(el);
+      });
+    }
+
+    function renderQueue() {
+      queueContainer.innerHTML = '';
+      if (queueData.length === 0) {
+        queueContainer.innerHTML = '<div class="text-slate-400 text-sm mx-auto">Queue is empty</div>';
+        return;
+      }
+      queueData.forEach((item, idx) => {
+        const el = document.createElement('div');
+        const isFront = idx === 0;
+        el.className = `item-enter shrink-0 py-3 px-4 rounded-xl font-bold text-sm border-2 ${
+          isFront ? 'bg-teal-600 text-white border-teal-700 shadow-sm' : 'bg-teal-100 text-teal-900 border-teal-200'
+        }`;
+        el.textContent = isFront ? `${item} ★` : item;
+        queueContainer.appendChild(el);
+      });
+    }
+
+    document.getElementById('stackPushBtn').addEventListener('click', () => {
+      if (stackData.length >= 6) {
+        stackStatus.textContent = 'Status: Stack is full (max 6 items for display).';
+        return;
+      }
+      const val = `Task ${stackCounter++}`;
+      stackData.push(val);
+      stackStatus.textContent = `Pushed "${val}" onto the TOP of the stack.`;
+      renderStack();
+    });
+
+    document.getElementById('stackPopBtn').addEventListener('click', () => {
+      if (stackData.length === 0) {
+        stackStatus.textContent = 'Status: Stack Underflow (empty stack).';
+        return;
+      }
+      const removed = stackData.pop();
+      stackStatus.textContent = `Popped "${removed}" from the TOP (LIFO).`;
+      renderStack();
+    });
+
+    document.getElementById('queueEnqBtn').addEventListener('click', () => {
+      if (queueData.length >= 6) {
+        queueStatus.textContent = 'Status: Queue is full (max 6 items for display).';
+        return;
+      }
+      const val = `Token #${queueCounter++}`;
+      queueData.push(val);
+      queueStatus.textContent = `Enqueued "${val}" at the REAR of the queue.`;
+      renderQueue();
+    });
+
+    document.getElementById('queueDeqBtn').addEventListener('click', () => {
+      if (queueData.length === 0) {
+        queueStatus.textContent = 'Status: Queue is empty.';
+        return;
+      }
+      const removed = queueData.shift();
+      queueStatus.textContent = `Dequeued "${removed}" from the FRONT (FIFO).`;
+      renderQueue();
+    });
+
+    renderStack();
+    renderQueue();
+
+    // -------------------------------------------------------------------------
+    // 3. MODULE 2: NAND / NOR GATE PROFILE & INTERACTIVE LOGIC CIRCUIT
+    // -------------------------------------------------------------------------
+    const gateProfiles = {
+      NAND: {
+        badge: 'NOT + AND',
+        title: 'NAND Gate',
+        def: 'Produces a LOW (0) output only when all inputs are HIGH (1). Otherwise, the output is HIGH (1).',
+        expr: "Y = (A · B)'",
+        ttHeader: "Y = (A·B)'",
+        rows: [
+          [0, 0, 1],
+          [0, 1, 1],
+          [1, 0, 1],
+          [1, 1, 0],
+        ],
+        svg: `
+          <line x1="20" y1="38" x2="75" y2="38" stroke="#1e293b" stroke-width="3.5" />
+          <line x1="20" y1="82" x2="75" y2="82" stroke="#1e293b" stroke-width="3.5" />
+          <text x="4" y="43" font-family="Fira Code" font-size="14" font-weight="700">A</text>
+          <text x="4" y="87" font-family="Fira Code" font-size="14" font-weight="700">B</text>
+          <path d="M 75 24 H 125 A 36 36 0 0 1 125 96 H 75 Z" fill="#eef2ff" stroke="#312e81" stroke-width="3.5" />
+          <circle cx="170" cy="60" r="8" fill="#ffffff" stroke="#312e81" stroke-width="3.5" />
+          <line x1="178" y1="60" x2="215" y2="60" stroke="#1e293b" stroke-width="3.5" />
+          <text x="222" y="65" font-family="Fira Code" font-size="14" font-weight="700" fill="#4338ca">Y</text>
+        `
+      },
+      NOR: {
+        badge: 'NOT + OR',
+        title: 'NOR Gate',
+        def: 'Produces a HIGH (1) output only when all inputs are LOW (0). Otherwise, the output is LOW (0).',
+        expr: "Y = (A + B)'",
+        ttHeader: "Y = (A+B)'",
+        rows: [
+          [0, 0, 1],
+          [0, 1, 0],
+          [1, 0, 0],
+          [1, 1, 0],
+        ],
+        svg: `
+          <line x1="20" y1="38" x2="82" y2="38" stroke="#1e293b" stroke-width="3.5" />
+          <line x1="20" y1="82" x2="82" y2="82" stroke="#1e293b" stroke-width="3.5" />
+          <text x="4" y="43" font-family="Fira Code" font-size="14" font-weight="700">A</text>
+          <text x="4" y="87" font-family="Fira Code" font-size="14" font-weight="700">B</text>
+          <path d="M 70 24 Q 95 60 70 96 Q 130 96 164 60 Q 130 24 70 24 Z" fill="#f0fdfa" stroke="#115e59" stroke-width="3.5" />
+          <circle cx="172" cy="60" r="8" fill="#ffffff" stroke="#115e59" stroke-width="3.5" />
+          <line x1="180" y1="60" x2="215" y2="60" stroke="#1e293b" stroke-width="3.5" />
+          <text x="222" y="65" font-family="Fira Code" font-size="14" font-weight="700" fill="#0f766e">Y</text>
+        `
+      }
+    };
+
+    function renderGateProfile(type) {
+      const p = gateProfiles[type];
+      document.getElementById('gateBadge').textContent = p.badge;
+      document.getElementById('gateTitle').textContent = p.title;
+      document.getElementById('gateDef').textContent = p.def;
+      document.getElementById('gateExpr').textContent = p.expr;
+      document.getElementById('ttHeaderY').textContent = p.ttHeader;
+      document.getElementById('gateSvg').innerHTML = p.svg;
+      document.getElementById('gateTruthBody').innerHTML = p.rows.map(r => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-2">${r[0]}</td>
+          <td class="py-2">${r[1]}</td>
+          <td class="py-2 font-bold ${r[2] === 1 ? 'text-emerald-600' : 'text-slate-500'}">${r[2]}</td>
+        </tr>
+      `).join('');
+
+      const nandBtn = document.getElementById('showNandBtn');
+      const norBtn = document.getElementById('showNorBtn');
+      if (type === 'NAND') {
+        nandBtn.className = 'px-4 py-1.5 rounded-lg text-sm font-bold bg-indigo-600 text-white shadow-sm cursor-pointer';
+        norBtn.className = 'px-4 py-1.5 rounded-lg text-sm font-bold text-slate-700 hover:text-slate-900 cursor-pointer';
+      } else {
+        norBtn.className = 'px-4 py-1.5 rounded-lg text-sm font-bold bg-teal-600 text-white shadow-sm cursor-pointer';
+        nandBtn.className = 'px-4 py-1.5 rounded-lg text-sm font-bold text-slate-700 hover:text-slate-900 cursor-pointer';
+      }
+    }
+
+    document.getElementById('showNandBtn').addEventListener('click', () => renderGateProfile('NAND'));
+    document.getElementById('showNorBtn').addEventListener('click', () => renderGateProfile('NOR'));
+    renderGateProfile('NAND');
+
+    // Interactive Circuit Diagram: Y = (A + B·C) · (C + D')
+    const inputs = { A: 0, B: 0, C: 0, D: 0 };
+    const COLOR_ON = '#16a34a';  // green-600
+    const COLOR_OFF = '#94a3b8'; // slate-400
+
+    function setWire(id, val) {
+      const el = document.getElementById(id);
+      if (el) el.setAttribute(el.tagName === 'circle' ? 'fill' : 'stroke', val ? COLOR_ON : COLOR_OFF);
+    }
+
+    function updateCircuit() {
+      const { A, B, C, D } = inputs;
+      const BC = B & C;
+      const Dp = D ? 0 : 1;
+      const T1 = A | BC;
+      const T2 = C | Dp;
+      const Y = T1 & T2;
+
+      setWire('w-A', A);
+      setWire('w-B', B);
+      setWire('w-C1', C);
+      setWire('w-C2', C);
+      setWire('dot-C', C);
+      setWire('w-D', D);
+      setWire('w-BC', BC);
+      setWire('w-Dp', Dp);
+      setWire('w-T1', T1);
+      setWire('w-T2', T2);
+      setWire('w-Y', Y);
+
+      document.getElementById('lbl-BC').textContent = `B·C=${BC}`;
+      document.getElementById('lbl-Dp').textContent = `D'=${Dp}`;
+      document.getElementById('lbl-T1').textContent = `T1=${T1}`;
+      document.getElementById('lbl-T2').textContent = `T2=${T2}`;
+
+      const outNode = document.getElementById('outNode');
+      const outVal = document.getElementById('outVal');
+      outNode.setAttribute('fill', Y ? '#dcfce7' : '#e2e8f0');
+      outNode.setAttribute('stroke', Y ? '#16a34a' : '#64748b');
+      outVal.textContent = Y;
+      outVal.setAttribute('fill', Y ? '#14532d' : '#0f172a');
+    }
+
+    document.querySelectorAll('.logic-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.input;
+        inputs[key] = inputs[key] ? 0 : 1;
+        btn.textContent = `${key} = ${inputs[key]}`;
+        if (inputs[key]) {
+          btn.classList.remove('bg-slate-200', 'border-slate-300', 'text-slate-800');
+          btn.classList.add('bg-emerald-600', 'border-emerald-700', 'text-white');
+        } else {
+          btn.classList.add('bg-slate-200', 'border-slate-300', 'text-slate-800');
+          btn.classList.remove('bg-emerald-600', 'border-emerald-700', 'text-white');
+        }
+        updateCircuit();
+      });
+    });
+    updateCircuit();
+
+    // -------------------------------------------------------------------------
+    // 4. MODULE 3: STEP-BY-STEP REVEAL
+    // -------------------------------------------------------------------------
+    const convSteps = Array.from(document.querySelectorAll('.conv-step'));
+    let revealedCount = 0;
+
+    document.getElementById('revealNextBtn').addEventListener('click', () => {
+      if (revealedCount < convSteps.length) {
+        convSteps[revealedCount].classList.remove('step-hidden');
+        revealedCount++;
+      }
+    });
+
+    document.getElementById('revealAllBtn').addEventListener('click', () => {
+      convSteps.forEach(s => s.classList.remove('step-hidden'));
+      revealedCount = convSteps.length;
+    });
+
+    document.getElementById('resetStepsBtn').addEventListener('click', () => {
+      convSteps.forEach(s => s.classList.add('step-hidden'));
+      revealedCount = 0;
+    });
+
+    // -------------------------------------------------------------------------
+    // 5. MODULE 4: MINI PYTHON SIMULATOR
+    // -------------------------------------------------------------------------
+    document.getElementById('runPyBtn').addEventListener('click', () => {
+      const name = (document.getElementById('pyName').value || 'Student').trim();
+      const ageRaw = document.getElementById('pyAge').value;
+      const age = parseInt(ageRaw, 10);
+      const out = document.getElementById('pyOutput');
+
+      if (isNaN(age)) {
+        out.className = 'text-amber-300';
+        out.textContent = 'ValueError: Please enter a valid integer for age.';
+      } else if (age < 0) {
+        out.className = 'text-rose-400';
+        out.textContent = 'Invalid input! Age cannot be negative.';
+      } else if (age >= 18) {
+        out.className = 'text-emerald-400';
+        out.textContent = `Hello ${name}, you are eligible to vote!`;
+      } else {
+        out.className = 'text-sky-300';
+        out.textContent = `Sorry ${name}, you are not eligible to vote yet.`;
+      }
+    });
+  </script>
+</body>
+</html>
